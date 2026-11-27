@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MugFigure, PotterFigure, Reveal, StackFigure, TeapotFigure, Wob, Wordmark } from '../components/Art'
+import { CupSaucer, Wheel, Reveal, StillLife, Jug, Wob, Wordmark } from '../components/Art'
 import Photo from '../components/Photo'
 import ProductCard from '../components/ProductCard'
 import { BRAND, STUDIO_TOWN } from '../brand'
@@ -27,7 +27,7 @@ export default function Home() {
         <p className="lead mission-copy">
           Clay remembers every hand that shapes it. We make everyday pieces to be used, chipped, loved and used again.
         </p>
-        <StackFigure className="mission-figure" />
+        <StillLife className="mission-figure" />
       </section>
 
       <section className="split" aria-labelledby="split-title">
@@ -53,7 +53,7 @@ export default function Home() {
           <span className="w3">you</span>
           <span className="w4"><Wob>{'f{i}ll?'}</Wob></span>
         </p>
-        <TeapotFigure className="question-figure" />
+        <Jug className="question-figure" />
       </section>
 
       <section className="wrap categories" aria-labelledby="cat-title">
@@ -78,7 +78,7 @@ export default function Home() {
       <section className="wrap latest" aria-labelledby="latest-title">
         <div className="section-head">
           <h2 id="latest-title" className="label">From the last firing</h2>
-          <MugFigure className="latest-figure" />
+          <CupSaucer className="latest-figure" />
           <Link to="/shop" className="arrow-link">
             See all {products.length} <span aria-hidden="true">→</span>
           </Link>
@@ -96,7 +96,7 @@ export default function Home() {
               We dig, wedge, throw and fire. No moulds, no presses. Every curve on your shelf was pulled up by a pair of hands.
             </p>
           </Reveal>
-          <PotterFigure className="how-figure" />
+          <Wheel className="how-figure" />
           <div className="how-small">
             <Photo src="images/process-clay.webp" alt="Balls of red clay, wedged and ready for the wheel" focus="40% 50%" />
           </div>

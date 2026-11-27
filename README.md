@@ -1,6 +1,6 @@
 # Mitti — Handmade Ceramics E-commerce Template
 
-A frontend store template for a ceramics studio, branded **Mitti** (Hindi for clay/earth). The shape language, layout and typography are modelled on [toyto.de](https://toyto.de): giant geometric wordmark, sharp square tiles, one grotesk family with italic letters mixed into headlines, hand-drawn line characters. Colours, photos, illustrations and copy are Mitti's own. See [`design-system/mitti/MASTER.md`](design-system/mitti/MASTER.md).
+A frontend store template for a ceramics studio, branded **Mitti** (Hindi for clay/earth). The shape language, layout and typography are modelled on [toyto.de](https://toyto.de): giant geometric wordmark, sharp square tiles, one grotesk family with italic letters mixed into headlines, clean outline illustrations of vessels. Colours, photos, illustrations and copy are Mitti's own. See [`design-system/mitti/MASTER.md`](design-system/mitti/MASTER.md).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAKlRA%2Fe-commerce-webapp2)
 
@@ -45,7 +45,7 @@ src/
   data/products.ts          categories, products, glazes, prices, codes
   context/StoreContext.tsx  basket, discounts, drawer and toast state
   components/
-    Art.tsx                 wordmark, line characters, <Wob> italic-letter helper, <Reveal>
+    Art.tsx                 wordmark, outline vessel illustrations, <Wob> italic-letter helper, <Reveal>
     Layout.tsx              announcement bar, header, mobile menu, footer, basket drawer, toast
     ProductCard.tsx, Photo.tsx
   pages/                    Home, Shop, Product, Checkout, Info (about/delivery/care/contact/legal/confirmation), NotFound

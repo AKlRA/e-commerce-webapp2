@@ -393,37 +393,30 @@ ol {
   width: min(100%, 330px);
 }
 
-/* ---------- Sketches (line characters) ---------- */
-.sketch {
+/* ---------- Line illustrations ---------- */
+.lineart {
   display: block;
   height: auto;
   overflow: visible;
 }
-.sketch path {
+.lineart .mask {
+  fill: var(--bg);
+  stroke: none;
+}
+.lineart .line {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 3;
+  stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
+  /* drawn once, like a pen tracing the profile */
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 900ms var(--ease);
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.45, 0, 0.2, 1);
 }
-.sketch.is-in path {
+.lineart.is-in .line {
   stroke-dashoffset: 0;
-}
-.sketch.is-in {
-  animation: bob 5s ease-in-out 1.6s infinite;
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-4px) rotate(-1deg);
-  }
 }
 
 .reveal {
@@ -1613,7 +1606,7 @@ ol {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-  .sketch path {
+  .lineart .line {
     stroke-dashoffset: 0;
   }
   .reveal {

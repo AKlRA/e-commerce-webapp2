@@ -31,39 +31,30 @@ export function Wordmark({ className, title = 'Mitti' }: { className?: string; t
 }
 
 /* ------------------------------------------------------------------ */
-/* Hand-drawn line characters                                          */
+/* Line illustrations: precise outline drawings of thrown vessels      */
 /* ------------------------------------------------------------------ */
 
 type Pt = [number, number]
+/** A half-profile point: [radius, height above the foot]. */
+type Prof = [number, number]
 
-/** Small deterministic PRNG so every render draws the same wobble. */
-function rng(seed: number) {
-  let s = seed >>> 0
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0
-    return s / 4294967296 - 0.5
-  }
-}
+const f = (n: number) => n.toFixed(1)
 
-/** Turns a point list into a slightly shaky, smooth pen line (Catmull-Rom to cubic Bézier). */
-function pen(points: Pt[], closed = false, seed = 1, shake = 1.6): string {
-  const r = rng(seed)
-  const p = points.map(([x, y]) => [x + r() * shake, y + r() * shake] as Pt)
-  if (closed) p.push(p[0], p[1], p[2])
-  const at = (i: number) => p[Math.max(0, Math.min(p.length - 1, i))]
-  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`
-  const end = closed ? p.length - 2 : p.length - 1
+/** Smooth curve through points (Catmull-Rom converted to cubic Bézier). */
+function curve(p: Pt[], closed = false): string {
+  const pts = closed ? [...p, p[0], p[1], p[2]] : p
+  const at = (i: number) => pts[Math.max(0, Math.min(pts.length - 1, i))]
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`
+  const end = closed ? pts.length - 2 : pts.length - 1
   for (let i = 0; i < end; i++) {
     const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)]
-    const c1: Pt = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
-    const c2: Pt = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
-    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`
+    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`
   }
-  return d
+  return closed ? d + 'Z' : d
 }
 
-/** Points along an ellipse arc (angles in degrees, 0 = right, 90 = down). */
-function oval(cx: number, cy: number, rx: number, ry: number, from = 0, to = 360, n = 20): Pt[] {
+/** Points along an ellipse arc (degrees; 0 = right, 90 = front/bottom). */
+function arc(cx: number, cy: number, rx: number, ry: number, from: number, to: number, n = 24): Pt[] {
   const out: Pt[] = []
   for (let i = 0; i <= n; i++) {
     const a = ((from + ((to - from) * i) / n) * Math.PI) / 180
@@ -72,52 +63,55 @@ function oval(cx: number, cy: number, rx: number, ry: number, from = 0, to = 360
   return out
 }
 
-/** Straight edges with extra in-between points so the pen wobble reads as hand-drawn. */
-function edges(pts: Pt[], closed = false, steps = 3): Pt[] {
-  const list = closed ? [...pts, pts[0]] : pts
-  const out: Pt[] = []
-  for (let i = 0; i < list.length - 1; i++) {
-    const [a, b] = [list[i], list[i + 1]]
-    for (let s = 0; s < steps; s++) out.push([a[0] + ((b[0] - a[0]) * s) / steps, a[1] + ((b[1] - a[1]) * s) / steps])
-  }
-  if (!closed) out.push(list[list.length - 1])
-  return out
+const ellipse = (cx: number, cy: number, rx: number, ry: number) =>
+  `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
+
+/** Ellipse squash used for every rim, foot and band: a slightly high eye level. */
+const TILT = 0.2
+
+interface Vessel {
+  /** silhouette, filled with the page colour so nearer pieces hide farther ones */
+  mask: string
+  lines: string[]
 }
 
-function rotate(pts: Pt[], deg: number, [cx, cy]: Pt): Pt[] {
-  const a = (deg * Math.PI) / 180
-  return pts.map(([x, y]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)])
-}
-
-/** A face: two eyes and a mouth. `mood` picks the expression. */
-function face(cx: number, cy: number, mood: 'happy' | 'sleepy' | 'wink' | 'calm', s = 1): string[] {
-  const e = 11 * s
-  const left = cx - e * 1.6
-  const right = cx + e * 1.6
-  const out: string[] = []
-  if (mood === 'sleepy') {
-    out.push(pen(oval(left, cy, e * 0.8, e * 0.5, 0, 180, 6), false, 11))
-    out.push(pen(oval(right, cy, e * 0.8, e * 0.5, 0, 180, 6), false, 12))
-  } else if (mood === 'wink') {
-    out.push(pen(oval(left, cy, e * 0.7, e * 0.55, 0, 360, 10), true, 13))
-    out.push(pen(oval(left + 2, cy + 1, e * 0.18, e * 0.18, 0, 360, 6), true, 14, 0.4))
-    out.push(pen([[right - e * 0.8, cy], [right, cy - e * 0.3], [right + e * 0.8, cy]], false, 15))
-  } else {
-    // diamond eyes with pupils, after the little kiln-stamp faces
-    for (const [x, k] of [[left, 16], [right, 17]] as const) {
-      out.push(pen(edges([[x - e * 0.8, cy], [x, cy - e * 0.55], [x + e * 0.8, cy], [x, cy + e * 0.55]], true, 2), true, k, 0.8))
-      out.push(pen(oval(x + 1, cy, e * 0.2, e * 0.2, 0, 360, 6), true, k + 9, 0.3))
+/**
+ * Builds a thrown vessel from its half-profile, mirrored around `cx`, standing on `baseY`.
+ * `bands` are heights (0–1 of the total) where a throwing ring or glaze line wraps the front.
+ */
+function vessel(cx: number, baseY: number, profile: Prof[], bands: number[] = [], open = true): Vessel {
+  const top = profile[profile.length - 1]
+  const H = top[1]
+  const right: Pt[] = profile.map(([r, h]) => [cx + r, baseY - h])
+  const left: Pt[] = profile.map(([r, h]) => [cx - r, baseY - h])
+  const foot = profile[0][0]
+  const rimY = baseY - H
+  const radiusAt = (h: number) => {
+    for (let i = 1; i < profile.length; i++) {
+      const [r0, h0] = profile[i - 1]
+      const [r1, h1] = profile[i]
+      if (h <= h1) return r0 + ((r1 - r0) * (h - h0)) / (h1 - h0 || 1)
     }
+    return top[0]
   }
-  const m = cy + e * 1.7
-  if (mood === 'calm') out.push(pen([[cx - e, m], [cx, m + 1], [cx + e, m - 2]], false, 18))
-  else out.push(pen(oval(cx, m - e * 0.6, e * 1.1, e * 0.75, 25, 155, 8), false, 19))
-  return out
-}
-
-interface SketchProps {
-  className?: string
-  label?: string
+  const lines = [
+    curve(left),
+    curve(right),
+    curve(arc(cx, baseY, foot, foot * TILT, 180, 0, 16).reverse()),
+    open ? ellipse(cx, rimY, top[0], top[0] * TILT) : curve(arc(cx, rimY, top[0], top[0] * TILT, 0, 180, 16)),
+    ...bands.map((t) => {
+      const h = t * H
+      const r = radiusAt(h)
+      return curve(arc(cx, baseY - h, r, r * TILT, 4, 176, 18))
+    }),
+  ]
+  const outline: Pt[] = [
+    ...[...left].reverse(),
+    ...arc(cx, baseY, foot, foot * TILT, 180, 0, 12).slice(1, -1),
+    ...right,
+    ...arc(cx, rimY, top[0], top[0] * TILT, 360, 180, 12).slice(1, -1),
+  ]
+  return { mask: `M${outline.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}Z`, lines }
 }
 
 /** Reveals children once scrolled into view (adds `is-in`). */
@@ -134,7 +128,7 @@ function useInView<T extends Element>() {
           io.disconnect()
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.3 },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -142,97 +136,102 @@ function useInView<T extends Element>() {
   return [ref, inView] as const
 }
 
-function Sketch({ viewBox, paths, className, label }: SketchProps & { viewBox: string; paths: string[] }) {
+interface LineArtProps {
+  className?: string
+  label?: string
+}
+
+/** Draws groups back to front; each group's mask hides the lines behind it. */
+function LineArt({ viewBox, groups, className, label }: LineArtProps & { viewBox: string; groups: (Vessel | string[])[] }) {
   const [ref, inView] = useInView<SVGSVGElement>()
+  let n = 0
   return (
     <svg
       ref={ref}
-      className={`sketch ${inView ? 'is-in' : ''} ${className ?? ''}`}
+      className={`lineart ${inView ? 'is-in' : ''} ${className ?? ''}`}
       viewBox={viewBox}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      {paths.map((d, i) => (
-        <path key={i} d={d} pathLength={1} style={{ transitionDelay: `${i * 70}ms` }} />
-      ))}
+      {groups.map((g, gi) => {
+        const v: Vessel = Array.isArray(g) ? { mask: '', lines: g } : g
+        return (
+          <g key={gi}>
+            {v.mask && <path className="mask" d={v.mask} />}
+            {v.lines.map((d, i) => (
+              <path key={i} className="line" d={d} pathLength={1} style={{ transitionDelay: `${(n++) * 55}ms` }} />
+            ))}
+          </g>
+        )
+      })}
     </svg>
   )
 }
 
-/** A bottle balancing a cup on its head, standing in a bowl on two legs. */
-export function StackFigure(props: SketchProps) {
-  const cup = rotate(edges([[118, 70], [176, 70], [170, 128], [124, 128]], true, 3), -12, [147, 100])
-  const handle = rotate(oval(182, 98, 17, 17, -80, 90, 9), -12, [147, 100])
-  const paths = [
-    // bowl on legs
-    pen(oval(150, 318, 124, 76, 0, 180, 18), false, 3),
-    pen(edges([[24, 318], [276, 318]], false, 6), false, 4),
-    pen(edges([[112, 392], [96, 446]], false, 3), false, 5),
-    pen(edges([[190, 392], [206, 446]], false, 3), false, 6),
-    // bottle
-    pen([[131, 182], ...oval(150, 250, 66, 66, 252, 288 + 360 - 72, 22), [169, 182]], false, 7),
-    pen(edges([[131, 184], [128, 140], [172, 140], [169, 184]], false, 3), false, 8),
-    pen(oval(150, 140, 26, 8, 0, 360, 12), true, 9),
-    ...face(150, 240, 'happy'),
-    // cup on top
-    pen(cup, true, 21),
-    pen(handle, false, 22),
-  ]
-  return <Sketch viewBox="0 30 300 430" paths={paths} {...props} />
+/** Still life: a tall bottle, a moon jar and a wide bowl on a table edge. */
+export function StillLife(props: LineArtProps) {
+  const bottle = vessel(206, 392, [[30, 0], [46, 10], [60, 52], [61, 104], [50, 152], [26, 188], [15, 214], [14, 268], [19, 282]], [0.12, 0.42])
+  const jar = vessel(104, 404, [[24, 0], [42, 12], [60, 52], [62, 92], [48, 126], [30, 140], [31, 150]], [0.55])
+  const bowl = vessel(238, 430, [[30, 0], [34, 5], [56, 22], [74, 40], [84, 56]], [0.3])
+  return (
+    <LineArt
+      viewBox="20 90 320 370"
+      groups={[[`M30 432H330`], bottle, jar, bowl]}
+      {...props}
+    />
+  )
 }
 
-/** A round teapot with a lid knob and a slightly smug face. */
-export function TeapotFigure(props: SketchProps) {
-  const paths = [
-    pen(oval(150, 170, 92, 70, 0, 360, 24), true, 31),
-    pen([[64, 150], [36, 128], [20, 92], [12, 80], [28, 86], [44, 112], [70, 136]], false, 32),
-    pen(oval(236, 170, 30, 40, -75, 85, 10), false, 33),
-    pen(oval(150, 104, 48, 12, 180, 360, 10), false, 34),
-    pen(oval(150, 86, 12, 12, 0, 360, 8), true, 35),
-    pen(edges([[96, 236], [204, 236]], false, 5), false, 36),
-    ...face(150, 165, 'wink', 1.1),
-    pen([[230, 60], [238, 44], [230, 28], [238, 12]], false, 37),
-    pen([[256, 70], [264, 54], [256, 38]], false, 38),
-  ]
-  return <Sketch viewBox="0 0 300 250" paths={paths} {...props} />
+/** A dipped jug: unglazed foot, a wavy glaze line, pulled spout and strap handle. */
+export function Jug(props: LineArtProps) {
+  const cx = 140
+  const base = 278
+  const body = vessel(cx, base, [[40, 0], [50, 10], [66, 58], [68, 108], [56, 158], [44, 186], [47, 204]], [], true)
+  const rimY = base - 204
+  const glaze: Pt[] = []
+  for (let i = 0; i <= 24; i++) {
+    const a = ((6 + (168 * i) / 24) * Math.PI) / 180
+    const y = base - 70 + 13.6 * Math.sin(a) + 5 * Math.sin(i * 0.9)
+    glaze.push([cx + 66.5 * Math.cos(a), y])
+  }
+  const spout = curve([[cx - 38, rimY - 8.5], [cx - 54, rimY - 9], [cx - 68, rimY - 13], [cx - 58, rimY - 2], [cx - 47, rimY + 6]])
+  const handleOut = curve([[cx + 46, rimY + 14], [cx + 86, rimY + 22], [cx + 104, rimY + 62], [cx + 92, rimY + 112], [cx + 64, rimY + 140]])
+  const handleIn = curve([[cx + 47, rimY + 30], [cx + 78, rimY + 36], [cx + 88, rimY + 64], [cx + 80, rimY + 104], [cx + 63, rimY + 122]])
+  return <LineArt viewBox="40 40 230 260" groups={[body, [curve(glaze), spout, handleOut, handleIn]]} {...props} />
 }
 
-/** A sleepy mug with steam. */
-export function MugFigure(props: SketchProps) {
-  const paths = [
-    pen(edges([[40, 50], [130, 50], [126, 150], [44, 150]], true, 4), true, 41),
-    pen(oval(130, 98, 26, 28, -85, 85, 10), false, 42),
-    pen(oval(130, 98, 12, 14, -80, 80, 8), false, 43),
-    ...face(85, 92, 'sleepy', 0.9),
-    pen([[70, 38], [62, 24], [72, 10], [64, -4]], false, 44),
-    pen([[98, 38], [90, 24], [100, 10]], false, 45),
-    pen(edges([[24, 160], [176, 160]], false, 5), false, 46),
+/** Cup and saucer, with one curl of steam. */
+export function CupSaucer(props: LineArtProps) {
+  const cx = 92
+  const saucerY = 150
+  const cup = vessel(cx, saucerY - 6, [[24, 0], [28, 4], [42, 34], [49, 66]], [0.82])
+  const handleOut = curve([[cx + 45, saucerY - 58], [cx + 66, saucerY - 58], [cx + 70, saucerY - 40], [cx + 56, saucerY - 26], [cx + 38, saucerY - 22]])
+  const handleIn = curve([[cx + 44, saucerY - 49], [cx + 58, saucerY - 49], [cx + 59, saucerY - 38], [cx + 50, saucerY - 31], [cx + 40, saucerY - 30]])
+  const saucer = [
+    ellipse(cx, saucerY, 82, 82 * TILT),
+    ellipse(cx, saucerY, 44, 44 * TILT),
+    curve(arc(cx, saucerY + 5, 80, 80 * TILT, 8, 172, 18)),
   ]
-  return <Sketch viewBox="0 -10 190 180" paths={paths} {...props} />
+  const steam = curve([[cx - 4, 64], [cx - 14, 50], [cx + 2, 34], [cx - 6, 18], [cx + 4, 4]])
+  return <LineArt viewBox="0 0 184 176" groups={[saucer, cup, [handleOut, handleIn, steam]]} {...props} />
 }
 
-/** A vase-headed potter carrying a stack of plates up a stair. */
-export function PotterFigure(props: SketchProps) {
-  const paths = [
-    // head: little jar
-    pen([[86, 34], ...oval(96, 62, 24, 26, 245, 295 + 360 - 50, 16), [106, 34]], false, 51),
-    pen(oval(96, 32, 12, 4, 0, 360, 8), true, 52),
-    ...face(96, 60, 'calm', 0.55),
-    // body: tall bottle
-    pen(edges([[78, 96], [70, 210], [122, 210], [114, 96]], true, 4), true, 53),
-    // arm lifting plates
-    pen([[114, 112], [150, 96], [168, 70]], false, 54),
-    pen(oval(170, 60, 34, 7, 0, 360, 12), true, 55),
-    pen(oval(170, 48, 30, 6, 0, 360, 12), true, 56),
-    pen(oval(170, 37, 26, 5, 0, 360, 12), true, 57),
-    // legs
-    pen(edges([[82, 210], [74, 278]], false, 3), false, 58),
-    pen(edges([[110, 210], [128, 276]], false, 3), false, 59),
-    // stair
-    pen(edges([[0, 236], [40, 236], [40, 256], [60, 256], [60, 276], [80, 276], [80, 292], [0, 292]], false, 2), false, 60),
+/** A cylinder being thrown on a wheel, with splash pan and three throwing rings. */
+export function Wheel(props: LineArtProps) {
+  const cx = 110
+  const headY = 214
+  const pot = vessel(cx, headY - 4, [[38, 0], [37, 30], [34, 74], [35, 108], [38, 118]], [0.25, 0.5, 0.75])
+  const wheel = [
+    curve(arc(cx, 236, 104, 104 * TILT, 0, 180)),
+    `M${cx - 104} 236V250M${cx + 104} 236V250`,
+    curve(arc(cx, 250, 104, 104 * TILT, 0, 180)),
+    ellipse(cx, headY, 72, 72 * TILT),
+    curve(arc(cx, headY + 8, 72, 72 * TILT, 0, 180)),
+    `M${cx - 72} ${headY}V${headY + 8}M${cx + 72} ${headY}V${headY + 8}`,
+    `M${cx} ${250 + 104 * TILT}V292M${cx - 40} 292H${cx + 40}`,
   ]
-  return <Sketch viewBox="-4 20 214 280" paths={paths} {...props} />
+  return <LineArt viewBox="0 60 220 240" groups={[wheel, pot]} {...props} />
 }
 
 /* ------------------------------------------------------------------ */
@@ -241,9 +240,7 @@ export function PotterFigure(props: SketchProps) {
 
 export function Wob({ children }: { children: string }): ReactNode {
   const parts = children.split(/(\{[^}]+\})/g)
-  return parts.map((part, i) =>
-    part.startsWith('{') ? <em key={i}>{part.slice(1, -1)}</em> : part,
-  )
+  return parts.map((part, i) => (part.startsWith('{') ? <em key={i}>{part.slice(1, -1)}</em> : part))
 }
 
 /** Fades content up once it scrolls into view. */

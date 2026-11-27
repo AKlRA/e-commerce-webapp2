@@ -13,7 +13,7 @@ Shape, structure and type follow [toyto.de](https://toyto.de). Colours, photogra
 | Half-and-half colour panel + photo | Terracotta split panel ("Thrown by hand") |
 | Words scattered across a 12-column grid | "What will you fill?" |
 | Square category tiles, `(01)` number + title top-right, "Explore →" bottom-left | Same, 2×2 on desktop, stacked on phones |
-| Hand-drawn line characters with faces | Original pots, mugs and teapots drawn in code with a seeded pen wobble; they draw themselves in on scroll |
+| Line drawings beside headlines | Precise outline illustrations of thrown vessels (still life, dipped jug, cup and saucer, wheel), generated from half-profiles with rim ellipses and throwing rings; each traces itself once on scroll |
 | Catalogue: sticky category list left, square product grid, name + price only | Same, plus sort and stock flags |
 | Round sticker on product photos | Rotated terracotta "New / Set / Pair" stamp |
 | Sharp rectangles everywhere, hairline footer | No border radius except circles; 1px hairlines |

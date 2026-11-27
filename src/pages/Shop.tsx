@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { NavLink, useParams } from 'react-router-dom'
-import { MugFigure, Wob } from '../components/Art'
+import { CupSaucer, Wob } from '../components/Art'
 import ProductCard from '../components/ProductCard'
 import { CATEGORIES, byCategory, categoryName, products } from '../data/products'
 import NotFound from './NotFound'
@@ -25,7 +25,7 @@ export default function Shop() {
     <div className="wrap shop">
       <div className="page-head">
         <h1 className="big">{category ? categoryName(category) : <Wob>{'Cat{a}logue'}</Wob>}</h1>
-        <MugFigure className="page-figure" />
+        <CupSaucer className="page-figure" />
       </div>
       <div className="shop-body">
         <nav className="cat-nav" aria-label="Categories">

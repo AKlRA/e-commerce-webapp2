@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { PotterFigure, StackFigure, Wob } from '../components/Art'
+import { Wheel, StillLife, Wob } from '../components/Art'
 import Photo from '../components/Photo'
 import { BRAND, BRAND_EMAIL, STUDIO_TOWN } from '../brand'
 import { useStore } from '../context/StoreContext'
@@ -28,7 +28,7 @@ export function About() {
         <h1 className="big">
           <Wob>{'The st{u}dio'}</Wob>
         </h1>
-        <StackFigure className="page-figure tall" />
+        <StillLife className="page-figure tall" />
       </div>
       <section className="split">
         <div className="split-text">
@@ -82,7 +82,7 @@ export function About() {
 
 export function Delivery() {
   return (
-    <TextPage title={'Deliv{e}ry & returns'} figure={<PotterFigure className="page-figure" />}>
+    <TextPage title={'Deliv{e}ry & returns'} figure={<Wheel className="page-figure" />}>
       <h2>Delivery</h2>
       <p>
         We ship across India. Delivery is free on orders over {inr(FREE_SHIPPING_OVER)}; below that, standard delivery costs{' '}
@@ -196,7 +196,7 @@ export function OrderConfirmed() {
   }
   return (
     <div className="wrap narrow confirm">
-      <StackFigure className="empty-figure" />
+      <StillLife className="empty-figure" />
       <p className="label">Order {lastOrder.id}</p>
       <h1 className="big">
         <Wob>{`Th{a}nk you, ${lastOrder.name.split(' ')[0]}`}</Wob>
