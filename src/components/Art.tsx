@@ -144,7 +144,9 @@ interface LineArtProps {
 /** Draws groups back to front; each group's mask hides the lines behind it. */
 function LineArt({ viewBox, groups, className, label }: LineArtProps & { viewBox: string; groups: (Vessel | string[])[] }) {
   const [ref, inView] = useInView<SVGSVGElement>()
-  let n = 0
+  const vessels: Vessel[] = groups.map((g) => (Array.isArray(g) ? { mask: '', lines: g } : g))
+  // index of each group's first line, so the stagger runs through the whole drawing
+  const starts = vessels.map((_, i) => vessels.slice(0, i).reduce((t, v) => t + v.lines.length, 0))
   return (
     <svg
       ref={ref}
@@ -154,13 +156,12 @@ function LineArt({ viewBox, groups, className, label }: LineArtProps & { viewBox
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      {groups.map((g, gi) => {
-        const v: Vessel = Array.isArray(g) ? { mask: '', lines: g } : g
+      {vessels.map((v, gi) => {
         return (
           <g key={gi}>
             {v.mask && <path className="mask" d={v.mask} />}
             {v.lines.map((d, i) => (
-              <path key={i} className="line" d={d} pathLength={1} style={{ transitionDelay: `${(n++) * 55}ms` }} />
+              <path key={i} className="line" d={d} pathLength={1} style={{ transitionDelay: `${(starts[gi] + i) * 55}ms` }} />
             ))}
           </g>
         )
