@@ -84,7 +84,6 @@
             {% render 'product-card', product: product, index: forloop.index0, eager: eager %}
           {%- else -%}
             <div class="empty">
-              {% render 'lineart', name: 'cup' %}
               <p>{{ 'collections.empty' | t }}</p>
               <a class="btn" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
             </div>

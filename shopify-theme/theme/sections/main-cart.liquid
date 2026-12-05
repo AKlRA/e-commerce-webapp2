@@ -24,7 +24,6 @@
     </div>
   {%- else -%}
     <div class="empty">
-      {% render 'lineart', name: 'cup' %}
       <p>{{ 'cart.empty' | t }}</p>
       <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
     </div>

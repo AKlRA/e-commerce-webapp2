@@ -7,7 +7,13 @@
         <span class="scatter__w" aria-hidden="true" style="--i: {{ forloop.index0 }}; --n: {{ words.size }}">{% render 'wob', text: w %}</span>
       {%- endfor -%}
     </h2>
-    <div class="scatter__art">{% render 'lineart', name: section.settings.art %}</div>
+    <div class="scatter__art" aria-hidden="true">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 700', sizes: '(min-width: 750px) 20vw, 40vw', alt: '' }}
+      {%- else -%}
+        <img src="{{ 'cut-teapot.webp' | asset_url }}" alt="" loading="lazy" width="700" height="568">
+      {%- endif -%}
+    </div>
     <p class="scatter__copy">{{ section.settings.text }}</p>
   </div>
 </section>
@@ -19,7 +25,7 @@
   "settings": [
     { "type": "text", "id": "words", "label": "Words", "default": "Made t{o} be u{s}ed every day" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Food, oven, microwave and dishwasher safe. Lead-free glazes, tested every firing." },
-    { "type": "select", "id": "art", "label": "Drawing", "options": [ { "value": "still-life", "label": "Still life" }, { "value": "jug", "label": "Jug" }, { "value": "cup", "label": "Cup and saucer" }, { "value": "wheel", "label": "Wheel" } ], "default": "jug" }
+    { "type": "image_picker", "id": "image", "label": "Cut-out piece", "info": "A PNG of one piece on a transparent background." }
   ],
   "presets": [ { "name": "Scattered words" } ]
 }

@@ -8,11 +8,11 @@ An Online Store 2.0 theme for a ceramics studio. It grows out of the Mitti React
 
 | | |
 | --- | --- |
-| **3D hero** | A stoneware vessel rendered live with Three.js in front of the giant wordmark. It morphs between thrown forms (moon jar, bottle, bowl, matka, kulhad, teapot). Drag to turn it; the glaze chips re-glaze it. |
+| **Hero** | A full-bleed photograph of a terracotta bottle standing *in front of* the giant wordmark (the photo is layered with a cut-out of the bottle, the wordmark sits between them). As you scroll, the wordmark sinks behind the bottle; on desktop the layers shift apart slightly with the pointer. |
 | **Kiln process** | A pinned, scroll-scrubbed scene. As you scroll, the piece is wedged, thrown on the wheel (wet clay), dried, dipped in raw glaze and fired. It glows in the kiln, and the readout climbs to 1,280°C and cools again. |
 | **Wheel studio** | Interactive. Drag on the spinning clay to push and pull the wall (or use the sliders), dip it in a glaze, then press **Fire it**. Afterwards it links to the products closest to the shape you made. |
 | **Product 3D** | Products tagged `shape:mug`, `shape:bowl` and so on get a "Turn in 3D" view whose glaze follows the selected variant. Shopify's own 3D model media (GLB) is supported as well. |
-| **Motion** | Headlines whose words rise out of a mask, line drawings that trace themselves, count-up numbers, a marquee that leans with scroll speed, a draggable product rail, scattered words that drift into place, parallax, and cross-fades between pages (View Transitions). |
+| **Motion** | Headlines whose words rise out of a mask, photographs that wipe open, cut-out pieces that float with the scroll, count-up numbers, a marquee that leans with scroll speed, a draggable product rail, scattered words that drift into place, parallax, and cross-fades between pages (View Transitions). |
 | **Commerce** | AJAX basket drawer with a free-delivery meter and gift note, predictive search (⌘/Ctrl + K), glaze swatches mapped to variants, low-stock note, collection filters and sort without reloads, recommendations, and JSON-LD product data. |
 | **Pages** | Home, product, collection, collections list, cart, search, page, contact, Studio page, blog, article, 404, password, gift card, and every customer account template. |
 
@@ -20,7 +20,7 @@ All 3D comes from one procedural engine (`src/kiln3d.js`). Pots are turned from 
 
 Accessibility and performance:
 - `prefers-reduced-motion` turns off auto-rotation, morphing, scrubbing and reveals.
-- Without WebGL, the 3D falls back to line drawings.
+- Without WebGL, the 3D falls back to photographs.
 - The 3D engine (≈130 KB gzipped) loads only on pages that use it, and only renders while it is on screen.
 - Fonts are self-hosted on the Shopify CDN.
 - Every control has a 44px touch target, a visible focus state and a label.
@@ -41,7 +41,9 @@ Category tiles and the wheel studio's "find similar" links use Shopify's built-i
 
 ## Editing
 
-Everything is a section with settings and blocks in the theme editor: hero glazes and shapes, kiln steps and photos, studio glazes, marquee words, testimonials and so on.
+**Your own hero photo.** In the hero section pick a landscape *Photo*, plus a *Cut-out of the piece*: the same photo exported as a PNG with everything except the piece removed (any background-removal tool works; keep the same size and framing). Then adjust *Horizontal focus* and *Wordmark position* until the piece crosses the letters where you want it.
+
+Everything is a section with settings and blocks in the theme editor: hero photo and wordmark position, kiln steps and photos, studio glazes, marquee words, testimonials and so on.
 
 - **Glaze colours** live in **Theme settings → Glazes** as `Name:#hex` lines. Any variant option called Glaze, Colour or Finish whose value matches a name there gets a swatch and drives the 3D glaze.
 - **3D shape** per product comes from a tag. Use one of: `shape:moon`, `shape:bottle`, `shape:matka`, `shape:bowl`, `shape:shallow`, `shape:mug`, `shape:tumbler`, `shape:kulhad`, `shape:planter`, `shape:teapot`.
@@ -65,15 +67,15 @@ With store access, `shopify theme dev --path theme` serves it live.
 ```
 theme/
   layout/      theme.liquid, password.liquid
-  sections/    hero-kiln, kiln-process, wheel-studio, mission, featured-collection, category-tiles,
+  sections/    hero-photo, kiln-process, wheel-studio, mission, featured-collection, category-tiles,
                split-panel, scatter-words, marquee, testimonials, newsletter, rich-text,
                main-* (product, collection, cart, search, page, contact, blog, article, 404, password, customers),
                header, footer, announcement-bar, cart-drawer, predictive-search, product-recommendations
-  snippets/    product-card, price, cart-items, shipping-meter, lineart (generated), wordmark, icon, fonts, …
+  snippets/    product-card, price, cart-items, shipping-meter, wordmark, icon, fonts, …
   assets/      base.css, theme.js, kiln3d.js (built), fonts, fallback photos
   templates/   index, product, collection, list-collections, cart, search, page, page.studio, page.contact,
                blog, article, 404, password, gift_card, customers/*
-src/           kiln3d.js (3D engine source), gen-lineart.mjs, catalog.mjs
+src/           kiln3d.js (3D engine source), catalog.mjs
 ```
 
 ## Credits

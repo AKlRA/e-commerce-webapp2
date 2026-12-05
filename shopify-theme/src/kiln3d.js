@@ -271,6 +271,8 @@ class Stage {
     // keep the vessel the same visual size on tall phone canvases
     this.camera.fov = (this.opts.fov || 26) * Math.max(1, 0.85 / this.camera.aspect)
     this.camera.updateProjectionMatrix()
+    // setSize clears the drawing buffer: draw again now so no blank frame shows
+    this.renderer.render(this.scene, this.camera)
     this.dirty = true
   }
 

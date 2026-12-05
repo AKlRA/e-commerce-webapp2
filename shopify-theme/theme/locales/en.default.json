@@ -15,14 +15,8 @@
     "pagination": "Pages",
     "example_product": "Example piece",
     "404_title": "This piece cracked in the kiln.",
-    "404_text": "The page you were looking for isn't here. Everything else is still on the shelves."
-  },
-  "hero": {
-    "canvas_label": "A 3D stoneware vessel turning slowly. Drag or use the arrow keys to turn it.",
-    "drag": "Drag to turn",
-    "glaze": "Glaze",
-    "moon_jar": "Moon jar",
-    "now_turning": "Now on the wheel"
+    "404_text": "The page you were looking for isn't here. Everything else is still on the shelves.",
+    "scroll": "Scroll down"
   },
   "studio": {
     "canvas_label": "Clay spinning on a potter's wheel. Drag left or right on the clay to shape it, or use the sliders.",

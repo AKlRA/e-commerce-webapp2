@@ -4,7 +4,13 @@
     <span class="mission__l1">{% render 'wob', text: section.settings.line1 %}</span>
     <span class="mission__l2">{% render 'wob', text: section.settings.line2 %}</span>
   </h2>
-  <div class="mission__art">{% render 'lineart', name: section.settings.art %}</div>
+  <figure class="mission__art photo-wipe" data-reveal>
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '500, 800, 1100', sizes: '(min-width: 990px) 34vw, 70vw', alt: section.settings.image.alt }}
+    {%- else -%}
+      <img src="{{ 'pots-yard.webp' | asset_url }}" alt="{{ section.settings.alt | escape }}" loading="lazy" width="1100" height="1375">
+    {%- endif -%}
+  </figure>
   <p class="mission__copy" data-reveal>{{ section.settings.copy }}</p>
 
   {%- if section.blocks.size > 0 -%}
@@ -28,7 +34,8 @@
     { "type": "text", "id": "line1", "label": "Line 1", "default": "N{o} mud —", "info": "Letters in {braces} are set in italic." },
     { "type": "text", "id": "line2", "label": "Line 2", "default": "no m{u}g" },
     { "type": "textarea", "id": "copy", "label": "Text", "default": "We make everyday pieces to be used, chipped, loved and used again. Six potters, one wood-and-gas kiln, and clay dug forty kilometres from the studio." },
-    { "type": "select", "id": "art", "label": "Drawing", "options": [ { "value": "still-life", "label": "Still life" }, { "value": "jug", "label": "Jug" }, { "value": "cup", "label": "Cup and saucer" }, { "value": "wheel", "label": "Wheel" } ], "default": "still-life" }
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Portrait works best (4:5)." },
+    { "type": "text", "id": "alt", "label": "Built-in photo description", "default": "Rows of terracotta planters drying on gravel in a potter's yard" }
   ],
   "blocks": [
     {

@@ -64,7 +64,7 @@
           {%- if forloop.first and shape != blank and settings.enable_3d -%}
             <figure class="gallery__item gallery__item--kiln kiln" data-kiln="product" data-shape="{{ shape }}" data-glaze="{{ first_glaze }}" data-raw="{{ is_raw }}" data-clay="{{ clay }}" id="Media-3d">
               <canvas data-kiln-canvas tabindex="0" aria-label="{{ 'products.view_3d_label' | t: title: product.title | escape }}"></canvas>
-              <div class="kiln__fallback">{% render 'lineart', name: 'still-life' %}</div>
+              <div class="kiln__fallback">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '500, 1000', sizes: '(min-width: 990px) 50vw, 100vw', alt: '' }}{%- endif -%}</div>
               <figcaption class="gallery__badge">{% render 'icon', name: 'cube' %} {{ 'products.view_3d' | t }}</figcaption>
             </figure>
           {%- endif -%}

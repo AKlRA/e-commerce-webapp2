@@ -390,7 +390,10 @@
     const h = $('[data-header]')
     if (!h) return
     const first = $('#main > .shopify-section:first-child [data-header-overlay]')
-    if (first && h.classList.contains('header--overlay')) h.classList.add('is-over-hero')
+    if (first && h.classList.contains('header--overlay')) {
+      h.classList.add('is-over-hero')
+      h.classList.toggle('is-light', first.dataset.headerTone === 'light')
+    }
     else h.classList.remove('header--overlay')
     let last = window.scrollY
     const onScroll = () => {
@@ -507,8 +510,8 @@
     const peak = Number($('[data-temp]', el)?.dataset.peak || 1280)
     // room temperature until the fire step, ramp to peak, then cool
     let temp = 24
-    if (p > 0.42 && p < 0.58) temp = 24 + (p - 0.42) * 120 // drying warmth
-    if (p >= 0.58 && p < 0.76) temp = 38 - (p - 0.58) * 70
+    if (p > 0.42 && p < 0.58) temp = 24 + (p - 0.42) * 100 // drying warmth, up to 40
+    if (p >= 0.58 && p < 0.76) temp = 40 - (p - 0.58) * (16 / 0.18) // back to room temperature
     if (p >= 0.76) {
       const up = clamp((p - 0.76) / 0.12, 0, 1)
       const down = clamp((p - 0.9) / 0.1, 0, 1)
@@ -517,6 +520,15 @@
     const heat = clamp(1 - Math.abs(p - 0.86) / 0.12, 0, 1)
     el.style.setProperty('--heat', heat.toFixed(3))
     const t = $('[data-temp]', el)
+    if (t && !el.__tempW) {
+      // reserve the width of the widest reading so the layout never shifts as digits are added
+      t.textContent = peak.toLocaleString('en-IN')
+      t.style.minWidth = '0'
+      const fs = parseFloat(getComputedStyle(t).fontSize) || 16
+      el.__tempW = t.getBoundingClientRect().width / fs + 0.04
+      t.style.minWidth = ''
+      el.style.setProperty('--temp-w', `${el.__tempW.toFixed(3)}em`)
+    }
     if (t) t.textContent = Math.round(temp).toLocaleString('en-IN')
     const c = $('[data-clock]', el)
     if (c) c.textContent = fmtClock(p * 36 * 60)
@@ -661,9 +673,46 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Hero: the wordmark sinks behind the piece as you scroll, and the   */
+  /* layers shift apart a little with the pointer                       */
+  /* ------------------------------------------------------------------ */
+  function initHero(root = document) {
+    $$('[data-hero]', root).forEach((h) => {
+      if (h.__hero || reduce.matches) return
+      h.__hero = true
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0
+      const frame = () => {
+        raf = 0
+        cx += (tx - cx) * 0.08
+        cy += (ty - cy) * 0.08
+        const r = h.getBoundingClientRect()
+        const hs = clamp(-r.top / Math.max(1, r.height), 0, 1)
+        h.style.setProperty('--hs', hs.toFixed(4))
+        h.style.setProperty('--px', `${(cx * -8).toFixed(2)}px`)
+        h.style.setProperty('--mx', `${(cx * 16).toFixed(2)}px`)
+        h.style.setProperty('--my', `${(cy * 8).toFixed(2)}px`)
+        if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(frame)
+      }
+      const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
+      window.addEventListener('scroll', kick, { passive: true })
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        h.addEventListener('pointermove', (e) => {
+          const r = h.getBoundingClientRect()
+          tx = ((e.clientX - r.left) / r.width) * 2 - 1
+          ty = ((e.clientY - r.top) / r.height) * 2 - 1
+          kick()
+        })
+        h.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick() })
+      }
+      kick()
+    })
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Boot + theme editor support                                        */
   /* ------------------------------------------------------------------ */
   function initAll(root = document) {
+    initHero(root)
     initSplit(root)
     initReveals(root)
     initScenes(root)

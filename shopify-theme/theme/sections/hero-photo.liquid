@@ -1,0 +1,101 @@
+{%- comment -%}
+  Hero: a full-bleed photograph with the giant wordmark set *behind* the piece.
+  Two layers of the same photo are stacked: the full photo, then a cut-out of
+  the piece alone (same size, transparent around it). The wordmark sits between
+  them, so the pot stands in front of the letters. Both photo layers share one
+  box and one object-position, so they always line up.
+{%- endcomment -%}
+{%- liquid
+  assign has_custom = false
+  if section.settings.image != blank and section.settings.cutout != blank
+    assign has_custom = true
+  endif
+-%}
+<section
+  class="hero"
+  data-header-overlay
+  data-header-tone="light"
+  data-hero
+  style="--fx: {{ section.settings.focus_x }}%; --fx-m: {{ section.settings.focus_x_mobile }}%; --mark-top: {{ section.settings.mark_top }}%; --mark-x: {{ section.settings.mark_x }}vw; --mark-top-m: {{ section.settings.mark_top_mobile }}%; --shade: {{ section.settings.shade | divided_by: 100.0 }};"
+  {{ section.shopify_attributes }}
+>
+  <div class="hero__art">
+    <div class="hero__layers" data-hero-layer="photo">
+      {%- if has_custom -%}
+        {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero__bg', loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 750px) 100vw, 230vw', widths: '800, 1200, 1800, 2400', alt: section.settings.image.alt }}
+      {%- else -%}
+        <img class="hero__bg" src="{{ 'hero-clay-1200.webp' | asset_url }}" srcset="{{ 'hero-clay-1200.webp' | asset_url }} 1200w, {{ 'hero-clay-2400.webp' | asset_url }} 2400w" sizes="(min-width: 750px) 100vw, 230vw" width="2400" height="1349" alt="{{ section.settings.alt | escape }}" fetchpriority="high">
+      {%- endif -%}
+    </div>
+
+    <div class="hero__mark" data-hero-layer="mark" aria-hidden="true">
+      {%- if settings.use_wordmark -%}{% render 'wordmark', class: 'hero__wordmark' %}{%- else -%}<span class="hero__name">{{ shop.name }}</span>{%- endif -%}
+    </div>
+
+    <div class="hero__layers hero__layers--cut" data-hero-layer="photo" aria-hidden="true">
+      {%- if has_custom -%}
+        {{ section.settings.cutout | image_url: width: 2400 | image_tag: class: 'hero__cut', loading: 'eager', sizes: '(min-width: 750px) 100vw, 230vw', widths: '800, 1200, 1800, 2400', alt: '' }}
+      {%- else -%}
+        <img class="hero__cut" src="{{ 'hero-clay-cut-1200.webp' | asset_url }}" srcset="{{ 'hero-clay-cut-1200.webp' | asset_url }} 1200w, {{ 'hero-clay-cut-2400.webp' | asset_url }} 2400w" sizes="(min-width: 750px) 100vw, 230vw" width="2400" height="1349" alt="">
+      {%- endif -%}
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+  </div>
+
+  <h1 class="visually-hidden">{{ shop.name }}</h1>
+
+  <div class="hero__meta">
+    <div class="hero__copy">
+      <p class="eyebrow hero__in" style="--d: 0">{{ section.settings.eyebrow }}</p>
+      <p class="hero__title hero__in" style="--d: 1">{{ section.settings.title | newline_to_br }}</p>
+      <div class="hero__ctas hero__in" style="--d: 2">
+        <a class="btn btn--light" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta }} {% render 'icon', name: 'arrow' %}</a>
+        {%- if section.settings.cta2 != blank -%}<a class="link" href="{{ section.settings.cta2_link }}">{{ section.settings.cta2 }}</a>{%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.caption != blank -%}
+      <p class="hero__caption hero__in" style="--d: 3">
+        <span class="hero__caption-rule" aria-hidden="true"></span>
+        {%- if section.settings.caption_link != blank -%}
+          <a href="{{ section.settings.caption_link }}">{{ section.settings.caption }}</a>
+        {%- else -%}
+          {{ section.settings.caption }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <a class="hero__scroll" href="#MainContent-after-hero" aria-label="{{ 'general.scroll' | t }}"><span></span></a>
+</section>
+<span id="MainContent-after-hero"></span>
+
+{% schema %}
+{
+  "name": "Hero: wordmark and photo",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Landscape, at least 2400px wide. Leave both photo fields empty to use the built-in terracotta bottle." },
+    { "type": "image_picker", "id": "cutout", "label": "Cut-out of the piece", "info": "The same photo exported as a PNG with everything but the piece removed (same size and framing). The piece is then drawn in front of the wordmark." },
+    { "type": "text", "id": "alt", "label": "Photo description", "default": "A terracotta bottle with a combed shoulder, standing between mossy rocks" },
+    { "type": "range", "id": "focus_x", "label": "Horizontal focus (desktop)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 5 },
+    { "type": "range", "id": "focus_x_mobile", "label": "Horizontal focus (mobile)", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 46 },
+    { "type": "range", "id": "shade", "label": "Darken the bottom", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 70 },
+    { "type": "header", "content": "Wordmark" },
+    { "type": "range", "id": "mark_top", "label": "Wordmark height (desktop)", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 16 },
+    { "type": "range", "id": "mark_x", "label": "Wordmark sideways (desktop)", "min": -10, "max": 10, "step": 1, "unit": "vw", "default": -3 },
+    { "type": "range", "id": "mark_top_mobile", "label": "Wordmark height (mobile)", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 17 },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wheel-thrown in small firings" },
+    { "type": "textarea", "id": "title", "label": "Heading", "default": "Clay remembers every hand that shapes it." },
+    { "type": "text", "id": "cta", "label": "Button", "default": "Shop the firing" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "cta2", "label": "Second link", "default": "Throw your own" },
+    { "type": "url", "id": "cta2_link", "label": "Second link URL", "default": "#studio" },
+    { "type": "text", "id": "caption", "label": "Photo caption", "default": "Combed bottle, unglazed terracotta" },
+    { "type": "url", "id": "caption_link", "label": "Caption link" }
+  ],
+  "presets": [ { "name": "Hero: wordmark and photo" } ]
+}
+{% endschema %}

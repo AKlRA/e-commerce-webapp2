@@ -20,7 +20,7 @@
             <article class="card card--text"><a href="{{ item.url }}"><h3 class="card__title">{{ item.title }}</h3><p>{{ item.content | strip_html | truncatewords: 18 }}</p></a></article>
           {%- endif -%}
         {%- else -%}
-          <div class="empty">{% render 'lineart', name: 'cup' %}<p>{{ 'search.no_results' | t: terms: search.terms }}</p></div>
+          <div class="empty"><p>{{ 'search.no_results' | t: terms: search.terms }}</p></div>
         {%- endfor -%}
       </div>
       {% render 'pagination', paginate: paginate %}

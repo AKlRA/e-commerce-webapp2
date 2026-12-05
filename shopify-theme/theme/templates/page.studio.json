@@ -1,7 +1,7 @@
 {
   "sections": {
     "split": { "type": "split-panel", "settings": { "title": "Six p{o}tters,\none kiln", "text": "Mitti started in 2019 with one wheel in a rented shed. Today six potters throw, trim and glaze every piece by hand, and fire twice a month.", "link_text": "", "asset": "process-stacks.webp" } },
-    "mission": { "type": "mission", "settings": { "eyebrow": "What we believe", "line1": "Sl{o}w clay,", "line2": "f{a}st tea", "art": "wheel" } },
+    "mission": { "type": "mission", "settings": { "eyebrow": "What we believe", "line1": "Sl{o}w clay,", "line2": "f{a}st tea" } },
     "process": {
       "type": "kiln-process",
       "blocks": {

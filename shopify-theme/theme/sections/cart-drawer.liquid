@@ -32,7 +32,6 @@
         </footer>
       {%- else -%}
         <div class="drawer__empty">
-          {% render 'lineart', name: 'cup', class: 'drawer__art' %}
           <p>{{ 'cart.empty' | t }}</p>
           <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
         </div>

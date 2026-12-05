@@ -20,7 +20,7 @@
 
     <div class="process__stage kiln" data-kiln="process" data-shape="{{ section.settings.shape }}" data-glaze="{{ section.settings.glaze }}">
       <canvas data-kiln-canvas aria-hidden="true"></canvas>
-      <div class="kiln__fallback">{% render 'lineart', name: 'wheel' %}</div>
+      <div class="kiln__fallback"><img src="{{ 'process-drying.webp' | asset_url }}" alt="" loading="lazy" width="1050" height="1400"></div>
     </div>
 
     <ol class="process__steps" role="list">

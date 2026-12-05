@@ -14,7 +14,7 @@
       {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{{ 'newsletter.success' | t }}</p>{%- endif -%}
       {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
     {%- endform -%}
-    <div class="news__art">{% render 'lineart', name: 'cup' %}</div>
+    <div class="news__art" aria-hidden="true"><img src="{{ 'cut-cup.webp' | asset_url }}" alt="" loading="lazy" width="700" height="649"></div>
   </div>
 </section>
 

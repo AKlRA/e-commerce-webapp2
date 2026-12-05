@@ -16,7 +16,7 @@
     data-msg-fired="{{ 'studio.fired' | t: temp: settings.kiln_temperature | escape }}">
     <div class="studio__canvas">
       <canvas data-kiln-canvas aria-label="{{ 'studio.canvas_label' | t }}"></canvas>
-      <div class="kiln__fallback">{% render 'lineart', name: 'wheel' %}</div>
+      <div class="kiln__fallback"><img src="{{ 'process-clay.webp' | asset_url }}" alt="" loading="lazy" width="1400" height="933"></div>
       <p class="studio__status" data-kiln-status role="status">{{ 'studio.start' | t }}</p>
       <div class="studio__heat" aria-hidden="true"></div>
     </div>
