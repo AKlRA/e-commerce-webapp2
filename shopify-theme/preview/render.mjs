@@ -311,7 +311,8 @@ async function main() {
   cpSync(join(ROOT, 'product-images'), join(OUT, 'images'), { recursive: true })
 
   const pages = []
-  const write = (file, html) => { writeFileSync(join(OUT, file), relink(html).replace('</head>', SHIM + '</head>')); pages.push(file) }
+  const BADGE = '<p style="position:fixed;left:12px;bottom:12px;z-index:90;margin:0;padding:6px 10px;background:#1c1915;color:#f4ece0;font:600 12px/1.3 system-ui,sans-serif;opacity:.82;pointer-events:none">Shopify theme preview · basket and search simulated</p>'
+  const write = (file, html) => { writeFileSync(join(OUT, file), relink(html).replace('</head>', SHIM + '</head>').replace('</body>', BADGE + '</body>')); pages.push(file) }
 
   write('index.html', await renderTemplate('index', baseScope()))
   for (const p of products) {
