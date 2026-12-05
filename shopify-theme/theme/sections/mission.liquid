@@ -1,0 +1,57 @@
+<section class="mission section" {{ section.shopify_attributes }}>
+  <p class="eyebrow mission__eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+  <h2 class="mission__title display" data-split>
+    <span class="mission__l1">{% render 'wob', text: section.settings.line1 %}</span>
+    <span class="mission__l2">{% render 'wob', text: section.settings.line2 %}</span>
+  </h2>
+  <div class="mission__art">{% render 'lineart', name: section.settings.art %}</div>
+  <p class="mission__copy" data-reveal>{{ section.settings.copy }}</p>
+
+  {%- if section.blocks.size > 0 -%}
+    <dl class="stats">
+      {%- for block in section.blocks -%}
+        <div class="stat" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <dt class="stat__label">{{ block.settings.label }}</dt>
+          <dd class="stat__value"><span data-count="{{ block.settings.value }}">{{ block.settings.value }}</span>{{ block.settings.suffix }}</dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Mission",
+  "class": "section-mission",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Mission" },
+    { "type": "text", "id": "line1", "label": "Line 1", "default": "N{o} mud —", "info": "Letters in {braces} are set in italic." },
+    { "type": "text", "id": "line2", "label": "Line 2", "default": "no m{u}g" },
+    { "type": "textarea", "id": "copy", "label": "Text", "default": "We make everyday pieces to be used, chipped, loved and used again. Six potters, one wood-and-gas kiln, and clay dug forty kilometres from the studio." },
+    { "type": "select", "id": "art", "label": "Drawing", "options": [ { "value": "still-life", "label": "Still life" }, { "value": "jug", "label": "Jug" }, { "value": "cup", "label": "Cup and saucer" }, { "value": "wheel", "label": "Wheel" } ], "default": "still-life" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Number",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "6" },
+        { "type": "text", "id": "suffix", "label": "Suffix" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Potters at the wheel" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Mission",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "6", "label": "Potters at the wheel" } },
+        { "type": "stat", "settings": { "value": "1280", "suffix": "°C", "label": "Top firing temperature" } },
+        { "type": "stat", "settings": { "value": "36", "suffix": " h", "label": "From cold kiln to cool" } },
+        { "type": "stat", "settings": { "value": "0", "label": "Moulds or presses" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

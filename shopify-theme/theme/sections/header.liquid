@@ -1,0 +1,63 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+-%}
+<header class="header{% if section.settings.overlay %} header--overlay{% endif %}" data-header {{ section.shopify_attributes }}>
+  <div class="header__row">
+    <nav class="header__nav" aria-label="{{ 'accessibility.main_nav' | t }}">
+      <button type="button" class="icon-btn header__burger" data-drawer-open="menu" aria-controls="MenuDrawer" aria-expanded="false" aria-label="{{ 'accessibility.menu' | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
+      <ul class="header__links" role="list">
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}" class="header__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}><span data-text="{{ link.title | escape }}">{{ link.title }}</span></a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {% render 'logo', class: 'header__wordmark' %}
+    </a>
+
+    <div class="header__tools">
+      <button type="button" class="icon-btn" data-drawer-open="search" aria-controls="SearchModal" aria-label="{{ 'search.title' | t }}">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn header__account" href="{{ routes.account_url }}" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a class="header__cart" href="{{ routes.cart_url }}" data-drawer-open="cart" aria-controls="CartDrawer">
+        <span class="header__cart-label">{{ 'cart.title' | t }}</span>
+        {% render 'icon', name: 'bag' %}
+        <span class="bubble{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-label="{{ 'cart.count' | t: count: cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer drawer--left" id="MenuDrawer" data-drawer="menu" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel menu" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.menu' | t }}" tabindex="-1">
+    <div class="drawer__head">
+      <a href="{{ routes.root_url }}" class="menu__logo">{% render 'logo' %}</a>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <ul class="menu__links" role="list">
+      {%- for link in menu.links -%}
+        <li style="--i: {{ forloop.index0 }}"><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+    <div class="menu__foot">
+      {%- if shop.customer_accounts_enabled -%}<a class="link" href="{{ routes.account_url }}">{{ 'customer.account' | t }}</a>{%- endif -%}
+      <p>{{ settings.studio_town }}</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "overlay", "label": "Float over the first section on the home page", "default": true }
+  ]
+}
+{% endschema %}

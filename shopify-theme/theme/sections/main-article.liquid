@@ -1,0 +1,12 @@
+<article class="article section">
+  <header class="page__head">
+    <p class="eyebrow">{{ article.published_at | date: format: 'date' }}{% if article.author %} · {{ article.author }}{% endif %}</p>
+    <h1 class="display-sm" data-split>{{ article.title }}</h1>
+  </header>
+  {%- if article.image -%}<figure class="article__hero" data-parallax>{{ article.image | image_url: width: 2000 | image_tag: widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: article.image.alt }}</figure>{%- endif -%}
+  <div class="rte page__body">{{ article.content }}</div>
+  <a class="link" href="{{ blog.url }}">{% render 'icon', name: 'arrow-left' %} {{ 'blog.back' | t }}</a>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

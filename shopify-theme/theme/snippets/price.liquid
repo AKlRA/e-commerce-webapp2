@@ -1,0 +1,18 @@
+{%- comment -%} Price for a product or variant. {% render 'price', product: product, variant: variant %} {%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign compare = target.compare_at_price
+  assign on_sale = false
+  if compare > target.price
+    assign on_sale = true
+  endif
+-%}
+<span class="price{% if on_sale %} price--sale{% endif %}" data-price>
+  {%- if product.price_varies and variant == blank -%}
+    <span class="price__from">{{ 'products.from' | t }}</span>
+  {%- endif -%}
+  <span class="price__now">{{ target.price | money }}</span>
+  {%- if on_sale -%}
+    <s class="price__was"><span class="visually-hidden">{{ 'products.regular_price' | t }}</span>{{ compare | money }}</s>
+  {%- endif -%}
+</span>

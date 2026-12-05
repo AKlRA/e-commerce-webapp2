@@ -1,0 +1,25 @@
+<section class="marquee marquee--{{ section.settings.style }}" {{ section.shopify_attributes }} aria-label="{{ section.settings.label | escape }}">
+  <div class="marquee__track" data-marquee data-marquee-velocity style="--speed: {{ section.settings.speed }}s">
+    <div class="marquee__group">
+      {%- assign words = section.settings.words | split: ',' -%}
+      {%- for w in words -%}
+        <span class="marquee__word">{{ w | strip }}</span>
+        <span class="marquee__glyph" aria-hidden="true">{% render 'icon', name: 'flame' %}</span>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "class": "section-marquee",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "What we promise" },
+    { "type": "textarea", "id": "words", "label": "Words, separated by commas", "default": "Thrown by hand, Fired twice at 1,280°C, Lead-free glazes, Food and oven safe, Made in Khurja" },
+    { "type": "range", "id": "speed", "label": "Loop duration", "min": 10, "max": 80, "step": 2, "unit": "s", "default": 34 },
+    { "type": "select", "id": "style", "label": "Style", "options": [ { "value": "outline", "label": "Hairlines" }, { "value": "clay", "label": "Clay band" } ], "default": "outline" }
+  ],
+  "presets": [ { "name": "Marquee" } ]
+}
+{% endschema %}

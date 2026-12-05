@@ -1,0 +1,26 @@
+{%- comment -%} Words scattered across a 12-column grid; they drift into place as you scroll. {%- endcomment -%}
+<section class="scatter" data-scene {{ section.shopify_attributes }}>
+  <div class="scatter__sticky">
+    <h2 class="scatter__words display" aria-label="{{ section.settings.words | remove: '{' | remove: '}' | escape }}">
+      {%- assign words = section.settings.words | split: ' ' -%}
+      {%- for w in words -%}
+        <span class="scatter__w" aria-hidden="true" style="--i: {{ forloop.index0 }}; --n: {{ words.size }}">{% render 'wob', text: w %}</span>
+      {%- endfor -%}
+    </h2>
+    <div class="scatter__art">{% render 'lineart', name: section.settings.art %}</div>
+    <p class="scatter__copy">{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scattered words",
+  "class": "section-scatter",
+  "settings": [
+    { "type": "text", "id": "words", "label": "Words", "default": "Made t{o} be u{s}ed every day" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Food, oven, microwave and dishwasher safe. Lead-free glazes, tested every firing." },
+    { "type": "select", "id": "art", "label": "Drawing", "options": [ { "value": "still-life", "label": "Still life" }, { "value": "jug", "label": "Jug" }, { "value": "cup", "label": "Cup and saucer" }, { "value": "wheel", "label": "Wheel" } ], "default": "jug" }
+  ],
+  "presets": [ { "name": "Scattered words" } ]
+}
+{% endschema %}

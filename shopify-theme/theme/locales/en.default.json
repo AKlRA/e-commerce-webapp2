@@ -1,0 +1,187 @@
+{
+  "accessibility": {
+    "close": "Close",
+    "main_nav": "Main",
+    "menu": "Menu",
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "home": "Home",
+    "page": "Page {{ page }}",
+    "breadcrumbs": "Breadcrumbs",
+    "explore": "Explore",
+    "next": "Next",
+    "previous": "Previous",
+    "pagination": "Pages",
+    "example_product": "Example piece",
+    "404_title": "This piece cracked in the kiln.",
+    "404_text": "The page you were looking for isn't here. Everything else is still on the shelves."
+  },
+  "hero": {
+    "canvas_label": "A 3D stoneware vessel turning slowly. Drag or use the arrow keys to turn it.",
+    "drag": "Drag to turn",
+    "glaze": "Glaze",
+    "moon_jar": "Moon jar",
+    "now_turning": "Now on the wheel"
+  },
+  "studio": {
+    "canvas_label": "Clay spinning on a potter's wheel. Drag left or right on the clay to shape it, or use the sliders.",
+    "start": "Drag on the spinning clay to shape it.",
+    "glazed": "Glazed. Raw glaze looks chalky until it is fired.",
+    "firing": "Firing… climbing to {{ temp }}°C",
+    "fired": "Fired at {{ temp }}°C. Here is your piece.",
+    "step_shape": "1. Shape",
+    "step_glaze": "2. Dip in glaze",
+    "step_fire": "3. Fire",
+    "moon": "Moon jar",
+    "bottle": "Bottle",
+    "bowl": "Bowl",
+    "mug": "Mug",
+    "belly": "Belly",
+    "neck": "Neck",
+    "height": "Height",
+    "fire": "Fire it",
+    "again": "Throw another",
+    "your_piece": "Your piece",
+    "find_cups": "Find cups like yours",
+    "find_bowls": "Find bowls like yours",
+    "find_vases": "Find vases like yours",
+    "find_planters": "Find planters like yours"
+  },
+  "products": {
+    "add_to_cart": "Add to basket",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "from": "from",
+    "regular_price": "Regular price",
+    "tax_included": "Taxes included. Delivery calculated at checkout.",
+    "quick_add": "Add {{ title }} to basket",
+    "choose_options": "Choose a glaze for {{ title }}",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "low_stock": {
+      "one": "Only 1 left in this firing",
+      "other": "Only {{ count }} left in this firing"
+    },
+    "view_3d": "Turn in 3D",
+    "view_3d_label": "{{ title }} in 3D. Drag or use the arrow keys to turn it."
+  },
+  "cart": {
+    "title": "Basket",
+    "count": {
+      "one": "1 item in basket",
+      "other": "{{ count }} items in basket"
+    },
+    "added": "Added to your basket",
+    "error": "Something went wrong. Please try again.",
+    "empty": "Your basket is empty. The kiln isn't.",
+    "continue": "Browse the shelves",
+    "checkout": "Check out",
+    "view": "View basket",
+    "subtotal": "Subtotal",
+    "summary": "Summary",
+    "taxes_and_shipping": "Taxes included. Delivery and discount codes at checkout.",
+    "note": "Add a gift note",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "increase": "One more {{ title }}",
+    "decrease": "One fewer {{ title }}",
+    "free_shipping_remaining": "{{ amount }} away from free delivery",
+    "free_shipping_reached": "Free delivery unlocked",
+    "free_shipping_progress": "Progress to free delivery"
+  },
+  "collections": {
+    "eyebrow": "Shop",
+    "all": "All pieces",
+    "all_collections": "Collections",
+    "browse": "Browse",
+    "count": {
+      "one": "1 piece",
+      "other": "{{ count }} pieces"
+    },
+    "sort": "Sort",
+    "apply": "Apply",
+    "from": "From",
+    "to": "To",
+    "empty": "Nothing matches those filters.",
+    "clear": "Clear filters"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search mugs, vases, glazes…",
+    "submit": "Search",
+    "view_all": "See all results for “{{ terms }}”",
+    "no_results": "Nothing found for “{{ terms }}”.",
+    "results": {
+      "one": "1 result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "button": "Join",
+    "success": "Thank you. Your code is FIRSTFIRE."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for writing. We reply within two working days."
+  },
+  "footer": {
+    "studio": "Studio",
+    "payment": "Payment methods",
+    "credit_html": "Theme by <a href=\"https://axoraa.tech\">Axoraa</a>"
+  },
+  "blog": {
+    "back": "Back to the journal"
+  },
+  "customer": {
+    "account": "Account",
+    "login": "Sign in",
+    "sign_in": "Sign in",
+    "create": "Create an account",
+    "forgot": "Forgot your password?",
+    "reset": "Reset your password",
+    "activate": "Activate your account",
+    "reset_sent": "We've emailed you a link to reset your password.",
+    "send": "Send",
+    "email": "Email",
+    "password": "Password",
+    "password_confirm": "Confirm password",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "hello": "Hello, {{ name }}",
+    "log_out": "Sign out",
+    "orders": "Orders",
+    "order": "Order",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "product": "Piece",
+    "no_orders": "No orders yet.",
+    "address": "Default address",
+    "addresses": "Addresses",
+    "add_address": "Add an address",
+    "default": "Default",
+    "address1": "Address",
+    "city": "City",
+    "zip": "PIN code",
+    "country": "Country",
+    "save": "Save",
+    "back": "Back to account",
+    "shipping": "Shipping address",
+    "billing": "Billing address"
+  },
+  "password": {
+    "enter": "Enter with password"
+  },
+  "gift_card": {
+    "title": "Gift card",
+    "balance": "Balance",
+    "shop": "Start shopping",
+    "wallet": "Add to Apple Wallet"
+  }
+}

@@ -1,0 +1,42 @@
+{%- comment -%} Slide-in basket. Re-rendered through the Section Rendering API after every change. {%- endcomment -%}
+<div class="drawer" id="CartDrawer" data-drawer="cart" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="drawer__inner" data-cart-inner data-count="{{ cart.item_count }}">
+      <header class="drawer__head">
+        <h2 id="CartDrawerTitle" class="drawer__title">{{ 'cart.title' | t }} <sup>{{ cart.item_count }}</sup></h2>
+        <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </header>
+      {%- if cart.item_count > 0 -%}
+        {% render 'shipping-meter' %}
+        <div class="drawer__body">
+          {% render 'cart-items' %}
+        </div>
+        <footer class="drawer__foot">
+          {%- if settings.cart_note -%}
+            <details class="note">
+              <summary>{{ 'cart.note' | t }}</summary>
+              <label class="visually-hidden" for="DrawerNote">{{ 'cart.note' | t }}</label>
+              <textarea id="DrawerNote" name="note" form="DrawerCheckout" rows="3" data-cart-note>{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+          <div class="drawer__total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="drawer__small">{{ 'cart.taxes_and_shipping' | t }}</p>
+          <form id="DrawerCheckout" action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="btn btn--block btn--clay">{{ 'cart.checkout' | t }} {% render 'icon', name: 'arrow' %}</button>
+          </form>
+          <a class="link drawer__view" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+        </footer>
+      {%- else -%}
+        <div class="drawer__empty">
+          {% render 'lineart', name: 'cup', class: 'drawer__art' %}
+          <p>{{ 'cart.empty' | t }}</p>
+          <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

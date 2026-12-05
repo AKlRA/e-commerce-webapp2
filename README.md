@@ -4,6 +4,10 @@ A frontend store template for a ceramics studio, branded **Mitti** (Hindi for cl
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAKlRA%2Fe-commerce-webapp2)
 
+## Shopify theme
+
+`shopify-theme/` holds **Mitti Kiln**, a Shopify Online Store 2.0 version of this store with real-time 3D (live-rendered vessels, a scroll-driven kiln scene and an interactive potter's wheel). See [`shopify-theme/README.md`](shopify-theme/README.md) for the upload zip, the product CSV and setup steps.
+
 ## Run
 
 ```bash

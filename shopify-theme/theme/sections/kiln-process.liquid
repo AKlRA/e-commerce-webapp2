@@ -1,0 +1,90 @@
+{%- comment -%}
+  Pinned, scroll-scrubbed story of a piece: wedge, throw, dry, glaze, fire.
+  The 3D vessel is thrown, dried, glazed and fired in step with the scroll,
+  while the kiln readout climbs to the firing temperature and cools again.
+{%- endcomment -%}
+{%- assign steps = section.blocks.size | at_least: 1 -%}
+<section class="process" id="process" data-scene="process" style="--steps: {{ steps }}" {{ section.shopify_attributes }}>
+  <div class="process__sticky">
+    <div class="process__glow" aria-hidden="true"></div>
+
+    <header class="process__head">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="process__title display-sm">{% render 'wob', text: section.settings.title %}</h2>
+    </header>
+
+    <div class="process__readout" aria-hidden="true">
+      <span class="process__temp" data-temp data-peak="{{ settings.kiln_temperature | remove: ',' }}">24</span><span class="process__unit">°C</span>
+      <span class="process__clock" data-clock>00:00</span>
+    </div>
+
+    <div class="process__stage kiln" data-kiln="process" data-shape="{{ section.settings.shape }}" data-glaze="{{ section.settings.glaze }}">
+      <canvas data-kiln-canvas aria-hidden="true"></canvas>
+      <div class="kiln__fallback">{% render 'lineart', name: 'wheel' %}</div>
+    </div>
+
+    <ol class="process__steps" role="list">
+      {%- for block in section.blocks -%}
+        <li class="pstep" data-step="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <span class="pstep__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="pstep__body">
+            <h3 class="pstep__title">{{ block.settings.title }}</h3>
+            <p class="pstep__text">{{ block.settings.text }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    <div class="process__photos" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        <figure class="pphoto" data-step="{{ forloop.index0 }}">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 22vw, 40vw', alt: '' }}
+          {%- elsif block.settings.asset != blank -%}
+            <img src="{{ block.settings.asset | asset_url }}" alt="" loading="lazy" width="900" height="1100">
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    <div class="process__bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kiln process (3D)",
+  "class": "section-process",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How a piece is made" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Thirty-six h{o}urs in the fire" },
+    { "type": "select", "id": "shape", "label": "Final shape", "options": [ { "value": "moon", "label": "Moon jar" }, { "value": "bottle", "label": "Bud bottle" }, { "value": "matka", "label": "Matka" }, { "value": "bowl", "label": "Bowl" }, { "value": "planter", "label": "Planter" } ], "default": "moon" },
+    { "type": "color", "id": "glaze", "label": "Glaze", "default": "#bcd3c1" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Wedge" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Fallback theme asset", "info": "File name in the theme's assets folder, used when no photo is chosen." }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Kiln process (3D)",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Wedge", "text": "Red and grey clay from the Yamuna banks, kneaded by hand until there is not one air bubble left.", "asset": "process-clay.webp" } },
+        { "type": "step", "settings": { "title": "Throw", "text": "Centred on the wheel and pulled up in three passes. The rings your fingers feel inside are the potter's.", "asset": "process-stacks.webp" } },
+        { "type": "step", "settings": { "title": "Trim & dry", "text": "Turned upside down at leather-hard to carve the foot, then dried slowly on the shelves for a week.", "asset": "process-drying.webp" } },
+        { "type": "step", "settings": { "title": "Glaze", "text": "Dipped by hand in glazes we mix ourselves. Raw glaze is chalky; the colour only arrives in the fire.", "asset": "process-shelf.webp" } },
+        { "type": "step", "settings": { "title": "Fire", "text": "Climbing to 1,280°C over fourteen hours, then a full day to cool. The kiln decides the last ten percent.", "asset": "market-stack.webp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,107 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign title = collection.title
+  if collection.handle == 'types' or collection.handle == 'vendors'
+    assign title = collection.current_type | default: collection.current_vendor | default: collection.title
+  endif
+-%}
+<section class="plp" data-collection {{ section.shopify_attributes }}>
+  <header class="plp__head">
+    <p class="eyebrow">{{ 'collections.eyebrow' | t }}</p>
+    <h1 class="plp__title display" data-split>{{ title }}</h1>
+    {%- if collection.description != blank -%}<div class="plp__desc rte" data-reveal>{{ collection.description }}</div>{%- endif -%}
+  </header>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="plp__grid">
+      <aside class="plp__side">
+        <nav class="catlist" aria-label="{{ 'collections.browse' | t }}">
+          <ul role="list">
+            <li><a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>{{ 'collections.all' | t }} <span>{{ collections.all.products_count }}</span></a></li>
+            {%- for type in shop.types -%}
+              {%- if type != blank -%}
+                <li><a href="{{ type | url_for_type }}"{% if collection.current_type == type %} aria-current="page"{% endif %}>{{ type }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+
+        {%- if collection.filters.size > 0 -%}
+          <form class="filters" data-filters action="{{ collection.url }}" method="get">
+            <input type="hidden" name="sort_by" value="{{ sort_by }}">
+            {%- for filter in collection.filters -%}
+              <details class="filter" open>
+                <summary class="filter__head">{{ filter.label }}</summary>
+                {%- case filter.type -%}
+                  {%- when 'list', 'boolean' -%}
+                    <ul class="filter__list" role="list">
+                      {%- for value in filter.values -%}
+                        <li>
+                          <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                            <span>{{ value.label }}</span> <span class="check__count">{{ value.count }}</span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- when 'price_range' -%}
+                    <div class="filter__price">
+                      <label><span class="visually-hidden">{{ 'collections.from' | t }}</span>
+                        <input type="number" name="{{ filter.min_value.param_name }}" placeholder="0" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" min="0"></label>
+                      <span aria-hidden="true">–</span>
+                      <label><span class="visually-hidden">{{ 'collections.to' | t }}</span>
+                        <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | divided_by: 100 }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" min="0"></label>
+                    </div>
+                {%- endcase -%}
+              </details>
+            {%- endfor -%}
+            <noscript><button class="btn" type="submit">{{ 'collections.apply' | t }}</button></noscript>
+          </form>
+        {%- endif -%}
+      </aside>
+
+      <div class="plp__main" data-plp-results>
+        <div class="plp__bar">
+          <p class="plp__count">{{ 'collections.count' | t: count: collection.products_count }}</p>
+          <label class="sort">
+            <span>{{ 'collections.sort' | t }}</span>
+            <select name="sort_by" data-sort form="">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid--3">
+          {%- for product in collection.products -%}
+            {%- liquid
+              assign eager = false
+              if forloop.index <= 3
+                assign eager = true
+              endif
+            -%}
+            {% render 'product-card', product: product, index: forloop.index0, eager: eager %}
+          {%- else -%}
+            <div class="empty">
+              {% render 'lineart', name: 'cup' %}
+              <p>{{ 'collections.empty' | t }}</p>
+              <a class="btn" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
+            </div>
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Pieces per page", "min": 6, "max": 36, "step": 3, "default": 18 }
+  ]
+}
+{% endschema %}

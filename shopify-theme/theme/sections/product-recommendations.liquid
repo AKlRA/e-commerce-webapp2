@@ -1,0 +1,23 @@
+<section class="recs section" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related" {{ section.shopify_attributes }}>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <header class="section-head">
+      <h2 class="section-head__title display-sm">{% render 'wob', text: section.settings.title %}</h2>
+    </header>
+    <div class="grid grid--4">
+      {%- for product in recommendations.products -%}
+        {% render 'product-card', product: product, index: forloop.index0 %}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Related pieces",
+  "class": "section-recs",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Pairs w{e}ll with" },
+    { "type": "range", "id": "limit", "label": "Pieces", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

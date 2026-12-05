@@ -1,0 +1,16 @@
+<section class="account section account--narrow">
+  <h1 class="display-sm">{{ 'customer.create' | t }}</h1>
+  {%- form 'create_customer', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="form__row">
+      <div class="field"><label class="field__label" for="RegFirst">{{ 'customer.first_name' | t }}</label><input id="RegFirst" type="text" name="customer[first_name]" autocomplete="given-name"></div>
+      <div class="field"><label class="field__label" for="RegLast">{{ 'customer.last_name' | t }}</label><input id="RegLast" type="text" name="customer[last_name]" autocomplete="family-name"></div>
+    </div>
+    <div class="field"><label class="field__label" for="RegEmail">{{ 'customer.email' | t }}</label><input id="RegEmail" type="email" name="customer[email]" autocomplete="email" required></div>
+    <div class="field"><label class="field__label" for="RegPassword">{{ 'customer.password' | t }}</label><input id="RegPassword" type="password" name="customer[password]" autocomplete="new-password" required></div>
+    <button class="btn btn--block" type="submit">{{ 'customer.create' | t }}</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

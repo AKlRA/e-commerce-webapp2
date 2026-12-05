@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "split": { "type": "split-panel", "settings": { "title": "Six p{o}tters,\none kiln", "text": "Mitti started in 2019 with one wheel in a rented shed. Today six potters throw, trim and glaze every piece by hand, and fire twice a month.", "link_text": "", "asset": "process-stacks.webp" } },
+    "mission": { "type": "mission", "settings": { "eyebrow": "What we believe", "line1": "Sl{o}w clay,", "line2": "f{a}st tea", "art": "wheel" } },
+    "process": {
+      "type": "kiln-process",
+      "blocks": {
+        "p1": { "type": "step", "settings": { "title": "Wedge", "text": "Red and grey clay, kneaded until there is not one air bubble left.", "asset": "process-clay.webp" } },
+        "p2": { "type": "step", "settings": { "title": "Throw", "text": "Centred and pulled up in three passes.", "asset": "process-stacks.webp" } },
+        "p3": { "type": "step", "settings": { "title": "Trim & dry", "text": "The foot is carved at leather-hard, then a week on the shelves.", "asset": "process-drying.webp" } },
+        "p4": { "type": "step", "settings": { "title": "Glaze", "text": "Dipped by hand in glazes we mix ourselves.", "asset": "process-shelf.webp" } },
+        "p5": { "type": "step", "settings": { "title": "Fire", "text": "Fourteen hours to 1,280°C, a day to cool.", "asset": "market-stack.webp" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"],
+      "settings": { "shape": "bottle", "glaze": "#8ea7c9" }
+    },
+    "text": { "type": "rich-text", "settings": { "eyebrow": "Visit", "title": "Come and thr{o}w", "text": "<p>The studio is open on Saturdays from 10 to 4. Book a two-hour wheel session and take your fired piece home three weeks later.</p>", "button": "Write to us", "link": "/pages/contact" } }
+  },
+  "order": ["split", "mission", "process", "text"]
+}

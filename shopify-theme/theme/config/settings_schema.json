@@ -1,0 +1,74 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Mitti Kiln",
+    "theme_version": "1.0.0",
+    "theme_author": "Axoraa",
+    "theme_documentation_url": "https://github.com/AKlRA/e-commerce-webapp2/tree/shopify-kiln-theme/shopify-theme",
+    "theme_support_url": "https://github.com/AKlRA/e-commerce-webapp2/issues"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "checkbox", "id": "use_wordmark", "label": "Use the drawn Mitti wordmark", "info": "Turn off to show your logo image or the store name instead.", "default": true },
+      { "type": "image_picker", "id": "logo", "label": "Logo image" },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 240, "step": 4, "unit": "px", "default": 96 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 × 32 px PNG" },
+      { "type": "text", "id": "studio_town", "label": "Studio town", "default": "Khurja, Uttar Pradesh" },
+      { "type": "text", "id": "kiln_temperature", "label": "Firing temperature (°C)", "default": "1,280" }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "color", "id": "color_bg", "label": "Page", "default": "#f4ece0" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#e9dece" },
+      { "type": "color", "id": "color_ink", "label": "Text and lines", "default": "#1c1915" },
+      { "type": "color", "id": "color_muted", "label": "Secondary text", "default": "#5d554c" },
+      { "type": "color", "id": "color_clay", "label": "Accent (clay)", "default": "#a8451f" },
+      { "type": "color", "id": "color_on_clay", "label": "Text on accent", "default": "#fbf3e8" },
+      { "type": "color", "id": "color_kiln", "label": "Kiln (dark sections)", "default": "#15110e" },
+      { "type": "color", "id": "color_ember", "label": "Ember", "default": "#ff6b2c" }
+    ]
+  },
+  {
+    "name": "Glazes",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Swatch colours for variant option values. One glaze per line as Name:#hex. Any variant option whose value matches a name here shows a swatch and re-glazes the 3D piece."
+      },
+      {
+        "type": "textarea",
+        "id": "glaze_colors",
+        "label": "Glaze colours",
+        "default": "Speckle:#e6dccb\nMoss:#9aae86\nInk:#36433f\nRust:#b4592f\nButter:#e7c45c\nCeladon:#bcd3c1\nSky:#8ea7c9\nRaw:#b86b45\nCharcoal:#4a4642\nBronze:#6d4a2f\nHoney:#c98b4b\nBlush:#d9b8a8\nStone:#8a7a6c"
+      },
+      { "type": "text", "id": "glaze_option_names", "label": "Option names that are glazes", "default": "Glaze,Colour,Color,Finish" }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      { "type": "checkbox", "id": "enable_3d", "label": "Enable 3D vessels", "default": true, "info": "Visitors who ask for reduced motion always get still pieces." },
+      { "type": "checkbox", "id": "enable_reveals", "label": "Reveal content on scroll", "default": true },
+      { "type": "checkbox", "id": "enable_page_transitions", "label": "Cross-fade between pages", "default": true, "info": "Uses the browser's View Transitions; browsers without it load pages normally." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "When a piece is added", "options": [ { "value": "drawer", "label": "Open the basket drawer" }, { "value": "page", "label": "Go to the cart page" } ], "default": "drawer" },
+      { "type": "range", "id": "free_shipping_threshold", "label": "Free delivery over", "min": 0, "max": 10000, "step": 100, "default": 3000, "info": "In your store currency. 0 hides the meter." },
+      { "type": "checkbox", "id": "cart_note", "label": "Allow a gift note", "default": true }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL", "default": "https://instagram.com" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" }
+    ]
+  }
+]

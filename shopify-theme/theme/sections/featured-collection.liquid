@@ -1,0 +1,51 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign products = collection.products
+  if collection == blank or collection.products_count == 0
+    assign products = collections.all.products
+  endif
+-%}
+<section class="rail-section section" {{ section.shopify_attributes }}>
+  <header class="section-head">
+    <div>
+      <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h2 class="section-head__title display-sm" data-split>{% render 'wob', text: section.settings.title %}</h2>
+    </div>
+    <div class="section-head__side">
+      {%- if section.settings.layout == 'rail' -%}
+        <div class="rail-nav">
+          <button type="button" class="icon-btn icon-btn--line" data-rail-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left' %}</button>
+          <button type="button" class="icon-btn icon-btn--line" data-rail-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow' %}</button>
+        </div>
+      {%- endif -%}
+      <a class="link" href="{{ collection.url | default: routes.all_products_collection_url }}">{{ section.settings.link_text }} {% render 'icon', name: 'arrow' %}</a>
+    </div>
+  </header>
+
+  <div class="{% if section.settings.layout == 'rail' %}rail{% else %}grid grid--4{% endif %}" {% if section.settings.layout == 'rail' %}data-rail tabindex="0" aria-label="{{ section.settings.title | remove: '{' | remove: '}' | escape }}"{% endif %}>
+    {%- for product in products limit: section.settings.limit -%}
+      {% render 'product-card', product: product, index: forloop.index0 %}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <article class="card"><div class="card__media">{{ 'product-1' | placeholder_svg_tag: 'card__img placeholder' }}</div><div class="card__body"><h3 class="card__title">{{ 'general.example_product' | t }}</h3></div></article>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.layout == 'rail' -%}<div class="rail-progress" aria-hidden="true"><span data-rail-bar></span></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured pieces",
+  "class": "section-featured",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Out of the kiln" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "From the l{a}st firing" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Pieces", "min": 4, "max": 16, "step": 1, "default": 8 },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "rail", "label": "Draggable rail" }, { "value": "grid", "label": "Grid" } ], "default": "rail" },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "See every piece" }
+  ],
+  "presets": [ { "name": "Featured pieces" } ]
+}
+{% endschema %}

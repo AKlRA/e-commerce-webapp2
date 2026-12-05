@@ -1,0 +1,494 @@
+[
+  {
+    "handle": "brushstroke-mug",
+    "title": "Brushstroke Mug",
+    "line": "350 ml · stoneware",
+    "body": "<p>A straight-walled mug with a wide, thumb-friendly handle. Each one gets four quick strokes of iron slip before glazing, so no two are painted the same.</p><table><tbody><tr><th>Capacity</th><td>350 ml</td></tr><tr><th>Size</th><td>9 × 8.5 cm</td></tr><tr><th>Clay</th><td>Grey stoneware</td></tr><tr><th>Care</th><td>Dishwasher and microwave safe</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "shape:mug",
+      "stamp:New",
+      "tea & coffee"
+    ],
+    "image": "brushstroke-mug.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/brushstroke-mug.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Speckle",
+        "sku": "MT-BM-SPE",
+        "price": 1150,
+        "qty": 7,
+        "swatch": "#e6dccb"
+      },
+      {
+        "option": "Ink",
+        "sku": "MT-BM-INK",
+        "price": 1150,
+        "qty": 7,
+        "swatch": "#36433f"
+      }
+    ]
+  },
+  {
+    "handle": "moss-tumbler",
+    "title": "Moss Tumbler",
+    "line": "220 ml · carved",
+    "body": "<p>A handle-less cup for chai, water or a single flower. The criss-cross lines are carved into leather-hard clay, then the glaze pools in them and turns deep green.</p><table><tbody><tr><th>Capacity</th><td>220 ml</td></tr><tr><th>Size</th><td>8 × 8 cm</td></tr><tr><th>Clay</th><td>Grey stoneware</td></tr><tr><th>Care</th><td>Dishwasher safe</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "shape:tumbler",
+      "tea & coffee"
+    ],
+    "image": "moss-tumbler.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/moss-tumbler.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Moss",
+        "sku": "MT-MT-MOS",
+        "price": 780,
+        "qty": 11,
+        "swatch": "#9aae86"
+      },
+      {
+        "option": "Celadon",
+        "sku": "MT-MT-CEL",
+        "price": 780,
+        "qty": 11,
+        "swatch": "#bcd3c1"
+      }
+    ]
+  },
+  {
+    "handle": "kulhad-trio",
+    "title": "Kulhad Trio",
+    "line": "Set of 3 · 180 ml",
+    "body": "<p>The roadside chai cup, made to last. Unglazed outside so the clay stays warm and earthy in the hand, glazed inside so it washes clean.</p><table><tbody><tr><th>Capacity</th><td>180 ml each</td></tr><tr><th>Set</th><td>3 cups</td></tr><tr><th>Clay</th><td>Local red terracotta</td></tr><tr><th>Care</th><td>Hand wash</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "set",
+      "shape:kulhad",
+      "stamp:Set",
+      "tea & coffee"
+    ],
+    "image": "kulhad-trio.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/kulhad-trio.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Raw",
+        "sku": "MT-KT-RAW",
+        "price": 990,
+        "qty": 30,
+        "swatch": "#b86b45"
+      }
+    ]
+  },
+  {
+    "handle": "ink-mug",
+    "title": "Ink Mug",
+    "line": "400 ml · tall",
+    "body": "<p>A tall, slightly flared mug for long coffees. The handle is pulled, not moulded, so it has the soft, uneven line of a real thumb.</p><table><tbody><tr><th>Capacity</th><td>400 ml</td></tr><tr><th>Size</th><td>11 × 8 cm</td></tr><tr><th>Clay</th><td>White stoneware</td></tr><tr><th>Care</th><td>Dishwasher and microwave safe</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "shape:mug",
+      "tea & coffee"
+    ],
+    "image": "ink-mug.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/ink-mug.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Speckle",
+        "sku": "MT-IM-SPE",
+        "price": 1250,
+        "qty": 6,
+        "swatch": "#e6dccb"
+      },
+      {
+        "option": "Sky",
+        "sku": "MT-IM-SKY",
+        "price": 1250,
+        "qty": 5,
+        "swatch": "#8ea7c9"
+      }
+    ]
+  },
+  {
+    "handle": "milk-jar-mug",
+    "title": "Milk Jar Mug",
+    "line": "380 ml · satin",
+    "body": "<p>Shaped like an old dairy jar, with a lip that pours as well as it sips. Finished in a satin glaze that feels like a pebble.</p><table><tbody><tr><th>Capacity</th><td>380 ml</td></tr><tr><th>Size</th><td>10 × 8 cm</td></tr><tr><th>Clay</th><td>White stoneware</td></tr><tr><th>Care</th><td>Dishwasher and microwave safe</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "shape:mug",
+      "tea & coffee"
+    ],
+    "image": "milk-jar-mug.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/milk-jar-mug.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Sky",
+        "sku": "MT-MJM-SKY",
+        "price": 1050,
+        "qty": 6,
+        "swatch": "#8ea7c9"
+      },
+      {
+        "option": "Speckle",
+        "sku": "MT-MJM-SPE",
+        "price": 1050,
+        "qty": 6,
+        "swatch": "#e6dccb"
+      }
+    ]
+  },
+  {
+    "handle": "stacking-cups",
+    "title": "Stacking Cups",
+    "line": "Set of 6 · 200 ml",
+    "body": "<p>Six straight cups that stack into a tower when you are not using them. Thrown off the hump in one sitting, so they match like siblings, not twins.</p><table><tbody><tr><th>Capacity</th><td>200 ml each</td></tr><tr><th>Set</th><td>6 cups</td></tr><tr><th>Clay</th><td>Grey stoneware</td></tr><tr><th>Care</th><td>Dishwasher safe</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "set",
+      "shape:tumbler",
+      "stamp:Set",
+      "tea & coffee"
+    ],
+    "image": "stacking-cups.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/stacking-cups.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Charcoal",
+        "sku": "MT-SC-CHA",
+        "price": 2800,
+        "qty": 4,
+        "swatch": "#4a4642"
+      },
+      {
+        "option": "Moss",
+        "sku": "MT-SC-MOS",
+        "price": 2800,
+        "qty": 3,
+        "swatch": "#9aae86"
+      }
+    ]
+  },
+  {
+    "handle": "round-teapot",
+    "title": "Round Teapot",
+    "line": "900 ml · with strainer",
+    "body": "<p>A fat, fluted teapot that pours four cups. The lid has a locking tab, and the spout is cut sharp so it does not dribble.</p><table><tbody><tr><th>Capacity</th><td>900 ml</td></tr><tr><th>Size</th><td>15 × 22 cm</td></tr><tr><th>Clay</th><td>White stoneware</td></tr><tr><th>Care</th><td>Hand wash</td></tr></tbody></table>",
+    "type": "Tea & coffee",
+    "tags": [
+      "shape:teapot",
+      "tea & coffee"
+    ],
+    "image": "teapot.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/teapot.jpg",
+    "grams": 450,
+    "variants": [
+      {
+        "option": "Celadon",
+        "sku": "MT-RT-CEL",
+        "price": 3400,
+        "qty": 2,
+        "swatch": "#bcd3c1"
+      },
+      {
+        "option": "Butter",
+        "sku": "MT-RT-BUT",
+        "price": 3600,
+        "qty": 2,
+        "swatch": "#e7c45c"
+      }
+    ]
+  },
+  {
+    "handle": "sunday-bowls",
+    "title": "Sunday Bowls",
+    "line": "Pair · 15 cm",
+    "body": "<p>Deep, round bowls for dal, noodles or a lazy breakfast. Glazed in a yolk-yellow that looks good with almost anything you put in it.</p><table><tbody><tr><th>Size</th><td>15 × 7 cm</td></tr><tr><th>Set</th><td>2 bowls</td></tr><tr><th>Clay</th><td>White stoneware</td></tr><tr><th>Care</th><td>Dishwasher and microwave safe</td></tr></tbody></table>",
+    "type": "Bowls & plates",
+    "tags": [
+      "set",
+      "shape:bowl",
+      "stamp:Pair",
+      "bowls & plates"
+    ],
+    "image": "sunday-bowls.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/sunday-bowls.jpg",
+    "grams": 700,
+    "variants": [
+      {
+        "option": "Butter",
+        "sku": "MT-SB-BUT",
+        "price": 1600,
+        "qty": 9,
+        "swatch": "#e7c45c"
+      },
+      {
+        "option": "Sky",
+        "sku": "MT-SB-SKY",
+        "price": 1600,
+        "qty": 9,
+        "swatch": "#8ea7c9"
+      }
+    ]
+  },
+  {
+    "handle": "celadon-cup-bowl",
+    "title": "Celadon Dip Bowl",
+    "line": "10 cm · small",
+    "body": "<p>A small bowl for chutney, salt or rings by the sink. Pale jade outside, a little greener where the glaze runs thick inside.</p><table><tbody><tr><th>Size</th><td>10 × 5 cm</td></tr><tr><th>Clay</th><td>Porcelain</td></tr><tr><th>Care</th><td>Dishwasher safe</td></tr></tbody></table>",
+    "type": "Bowls & plates",
+    "tags": [
+      "shape:bowl",
+      "bowls & plates"
+    ],
+    "image": "celadon-bowl.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/celadon-bowl.jpg",
+    "grams": 700,
+    "variants": [
+      {
+        "option": "Celadon",
+        "sku": "MT-CCB-CEL",
+        "price": 520,
+        "qty": 40,
+        "swatch": "#bcd3c1"
+      }
+    ]
+  },
+  {
+    "handle": "lowland-bowl",
+    "title": "Lowland Bowl",
+    "line": "24 cm · serving",
+    "body": "<p>A wide serving bowl left almost bare. The throwing rings stay visible on the inside, under a thin smoky glaze.</p><table><tbody><tr><th>Size</th><td>24 × 11 cm</td></tr><tr><th>Clay</th><td>Dark stoneware</td></tr><tr><th>Care</th><td>Hand wash</td></tr></tbody></table>",
+    "type": "Bowls & plates",
+    "tags": [
+      "shape:shallow",
+      "bowls & plates"
+    ],
+    "image": "lowland-bowl.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/lowland-bowl.jpg",
+    "grams": 700,
+    "variants": [
+      {
+        "option": "Charcoal",
+        "sku": "MT-LB-CHA",
+        "price": 1900,
+        "qty": 7,
+        "swatch": "#4a4642"
+      }
+    ]
+  },
+  {
+    "handle": "dimple-bowl",
+    "title": "Dimple Bowl",
+    "line": "18 cm · textured",
+    "body": "<p>Pressed all over with a wooden stamp while the clay is still soft, then dusted with bronze glaze that catches on every dimple.</p><table><tbody><tr><th>Size</th><td>18 × 12 cm</td></tr><tr><th>Clay</th><td>Dark stoneware</td></tr><tr><th>Care</th><td>Decorative, wipe clean</td></tr></tbody></table>",
+    "type": "Bowls & plates",
+    "tags": [
+      "shape:bowl",
+      "bowls & plates"
+    ],
+    "image": "dimple-bowl.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/dimple-bowl.jpg",
+    "grams": 700,
+    "variants": [
+      {
+        "option": "Bronze",
+        "sku": "MT-DB-BRO",
+        "price": 2400,
+        "qty": 3,
+        "swatch": "#6d4a2f"
+      }
+    ]
+  },
+  {
+    "handle": "market-stack",
+    "title": "Market Stack",
+    "line": "Set of 8 · mixed",
+    "body": "<p>Four plates and four bowls in raw red clay with a honey glaze. Built for a table that gets used every day, and for the mess that comes with it.</p><table><tbody><tr><th>Set</th><td>4 plates (24 cm), 4 bowls (14 cm)</td></tr><tr><th>Clay</th><td>Local red terracotta</td></tr><tr><th>Care</th><td>Hand wash</td></tr></tbody></table>",
+    "type": "Bowls & plates",
+    "tags": [
+      "set",
+      "shape:bowl",
+      "stamp:Set",
+      "bowls & plates"
+    ],
+    "image": "market-stack.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/market-stack.jpg",
+    "grams": 700,
+    "variants": [
+      {
+        "option": "Honey",
+        "sku": "MT-MS-HON",
+        "price": 4200,
+        "qty": 6,
+        "swatch": "#c98b4b"
+      }
+    ]
+  },
+  {
+    "handle": "ring-vase",
+    "title": "Ring Vase",
+    "line": "22 cm · hand-built",
+    "body": "<p>A flat, round vase with a hole straight through the middle. Holds one stem, or nothing at all. Built from slabs, not thrown.</p><table><tbody><tr><th>Size</th><td>22 × 18 × 7 cm</td></tr><tr><th>Clay</th><td>Grey stoneware</td></tr><tr><th>Care</th><td>Wipe clean</td></tr></tbody></table>",
+    "type": "Vases",
+    "tags": [
+      "stamp:New",
+      "vases"
+    ],
+    "image": "ring-vase.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/ring-vase.jpg",
+    "grams": 1100,
+    "variants": [
+      {
+        "option": "Raw",
+        "sku": "MT-RV-RAW",
+        "price": 2200,
+        "qty": 4,
+        "swatch": "#8a7a6c"
+      },
+      {
+        "option": "Speckle",
+        "sku": "MT-RV-SPE",
+        "price": 2200,
+        "qty": 4,
+        "swatch": "#e6dccb"
+      }
+    ]
+  },
+  {
+    "handle": "crackle-bud-vase",
+    "title": "Crackle Bud Vase",
+    "line": "20 cm · crackle",
+    "body": "<p>A narrow-necked bottle covered in a fine web of crackle. The lines are made on purpose, by cooling the kiln faster than the glaze would like.</p><table><tbody><tr><th>Size</th><td>20 × 9 cm</td></tr><tr><th>Clay</th><td>Porcelain</td></tr><tr><th>Care</th><td>Wipe clean, water-tight</td></tr></tbody></table>",
+    "type": "Vases",
+    "tags": [
+      "shape:bottle",
+      "vases"
+    ],
+    "image": "crackle-vase.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/crackle-vase.jpg",
+    "grams": 1100,
+    "variants": [
+      {
+        "option": "Celadon",
+        "sku": "MT-CBV-CEL",
+        "price": 1450,
+        "qty": 11,
+        "swatch": "#bcd3c1"
+      }
+    ]
+  },
+  {
+    "handle": "matka-vase",
+    "title": "Stacked Matka",
+    "line": "34 cm · painted",
+    "body": "<p>Two pot forms joined at the shoulder, after the water matkas of our town. The black bands are painted freehand while the pot turns on the wheel.</p><table><tbody><tr><th>Size</th><td>34 × 22 cm</td></tr><tr><th>Clay</th><td>Local red terracotta</td></tr><tr><th>Care</th><td>Decorative, not water-tight</td></tr></tbody></table>",
+    "type": "Vases",
+    "tags": [
+      "shape:matka",
+      "vases"
+    ],
+    "image": "matka-vase.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/matka-vase.jpg",
+    "grams": 1100,
+    "variants": [
+      {
+        "option": "Raw",
+        "sku": "MT-MV-RAW",
+        "price": 3600,
+        "qty": 2,
+        "swatch": "#b86b45"
+      }
+    ]
+  },
+  {
+    "handle": "ribbed-planter",
+    "title": "Ribbed Planter",
+    "line": "16 cm · with drainage",
+    "body": "<p>A pumpkin-round pot with ribs pressed in by hand. Comes with a drainage hole and a cork plug, so it works indoors or out.</p><table><tbody><tr><th>Size</th><td>16 × 15 cm</td></tr><tr><th>Clay</th><td>White stoneware</td></tr><tr><th>Care</th><td>Frost-safe</td></tr></tbody></table>",
+    "type": "Planters",
+    "tags": [
+      "shape:planter",
+      "planters"
+    ],
+    "image": "ribbed-planters.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/ribbed-planters.jpg",
+    "grams": 1600,
+    "variants": [
+      {
+        "option": "Butter",
+        "sku": "MT-RP-BUT",
+        "price": 1700,
+        "qty": 8,
+        "swatch": "#e7c45c"
+      },
+      {
+        "option": "Sky",
+        "sku": "MT-RP-SKY",
+        "price": 1700,
+        "qty": 8,
+        "swatch": "#8ea7c9"
+      }
+    ]
+  },
+  {
+    "handle": "drop-planter",
+    "title": "Drop Hanging Planter",
+    "line": "18 cm · with cotton rope",
+    "body": "<p>A teardrop that hangs from a hand-knotted cotton rope. Made for trailing plants, air plants, or a window that needs something in it.</p><table><tbody><tr><th>Size</th><td>18 × 12 cm</td></tr><tr><th>Rope</th><td>90 cm cotton</td></tr><tr><th>Clay</th><td>White stoneware</td></tr></tbody></table>",
+    "type": "Planters",
+    "tags": [
+      "planters"
+    ],
+    "image": "drop-planters.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/drop-planters.jpg",
+    "grams": 1600,
+    "variants": [
+      {
+        "option": "Butter",
+        "sku": "MT-DP-BUT",
+        "price": 1350,
+        "qty": 8,
+        "swatch": "#e7c45c"
+      },
+      {
+        "option": "Blush",
+        "sku": "MT-DP-BLU",
+        "price": 1350,
+        "qty": 7,
+        "swatch": "#d9b8a8"
+      }
+    ]
+  },
+  {
+    "handle": "terracotta-pot",
+    "title": "Big Red Pot",
+    "line": "28 cm · terracotta",
+    "body": "<p>A big, breathing terracotta pot that lets roots stay cool. Wheel-thrown in our town, where people have been throwing this shape for a few hundred years.</p><table><tbody><tr><th>Size</th><td>28 × 26 cm</td></tr><tr><th>Clay</th><td>Local red terracotta</td></tr><tr><th>Care</th><td>Outdoor safe</td></tr></tbody></table>",
+    "type": "Planters",
+    "tags": [
+      "shape:planter",
+      "planters"
+    ],
+    "image": "terracotta-pot.jpg",
+    "image_url": "https://raw.githubusercontent.com/AKlRA/e-commerce-webapp2/shopify-kiln-theme/shopify-theme/product-images/terracotta-pot.jpg",
+    "grams": 1600,
+    "variants": [
+      {
+        "option": "Raw",
+        "sku": "MT-TP-RAW",
+        "price": 2100,
+        "qty": 10,
+        "swatch": "#b4592f"
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+<section class="quotes section" {{ section.shopify_attributes }}>
+  <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+  <div class="quotes__list" data-quotes>
+    {%- for block in section.blocks -%}
+      <figure class="quote{% if forloop.first %} is-active{% endif %}" data-quote {{ block.shopify_attributes }}>
+        <blockquote class="quote__text display-sm">“{% render 'wob', text: block.settings.quote %}”</blockquote>
+        <figcaption class="quote__who"><span>{{ block.settings.name }}</span> · {{ block.settings.detail }}</figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="quotes__nav" role="tablist" aria-label="{{ section.settings.eyebrow | escape }}">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" class="quotes__dot" data-quote-go="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ forloop.index }} / {{ section.blocks.size }}"><span></span></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "section-quotes",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Kind words" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The mugs are heavier in the hand than they look, in the best way." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Ananya R." },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "Bengaluru" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "quote", "settings": { "quote": "The mugs are heavier in the hand than they l{o}ok, in the best way.", "name": "Ananya R.", "detail": "Brushstroke Mug, Bengaluru" } },
+        { "type": "quote", "settings": { "quote": "Packed like it was going to the m{o}on. Not a single chip.", "name": "Kabir S.", "detail": "Market Stack, Pune" } },
+        { "type": "quote", "settings": { "quote": "Every morning starts with the celadon bowl. It's that kind of obj{e}ct.", "name": "Meera T.", "detail": "Celadon Dip Bowl, Delhi" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

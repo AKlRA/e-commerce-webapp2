@@ -1,0 +1,74 @@
+{%- comment -%}
+  Product card: square photo with hover zoom (or second photo), stamp, glaze dots, quick add.
+  {% render 'product-card', product: product, index: forloop.index, eager: false %}
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign stamp = ''
+  for tag in product.tags
+    assign t = tag | downcase
+    if t contains 'stamp:'
+      assign stamp = tag | split: ':' | last | strip
+    endif
+  endfor
+  assign glaze_option = nil
+  assign glaze_names = settings.glaze_option_names | downcase | split: ','
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if glaze_names contains oname
+      assign glaze_option = option
+    endif
+  endfor
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+<article class="card" data-reveal style="--i: {{ index | default: 0 | modulo: 4 }}">
+  <a class="card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag:
+        class: 'card__img',
+        loading: loading,
+        widths: '360, 540, 720, 960, 1200',
+        sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+        alt: product.featured_media.alt | default: product.title
+      }}
+      {%- if product.media[1] -%}
+        {{ product.media[1] | image_url: width: 1200 | image_tag: class: 'card__img card__img--alt', loading: 'lazy', widths: '360, 720, 1200', sizes: '(min-width: 1100px) 25vw, 50vw', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__img placeholder' }}
+    {%- endif -%}
+    {%- if stamp != '' -%}<span class="stamp" aria-hidden="true">{{ stamp }}</span>{%- endif -%}
+    {%- unless product.available -%}<span class="card__flag">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+  </div>
+  <div class="card__foot">
+    {%- if glaze_option -%}
+      <ul class="dots" aria-label="{{ glaze_option.name | escape }}">
+        {%- for value in glaze_option.values limit: 5 -%}
+          {%- capture hex -%}{% render 'glaze-hex', value: value %}{%- endcapture -%}
+          <li class="dot" style="--swatch: {{ hex | default: '#ccc' }}" title="{{ value | escape }}"><span class="visually-hidden">{{ value }}</span></li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <span class="card__meta">{{ product.type }}</span>
+    {%- endif -%}
+    {%- if product.available -%}
+      {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+        {%- form 'product', product, class: 'card__add', data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <button type="submit" class="quick-add" aria-label="{{ 'products.quick_add' | t: title: product.title | escape }}">
+            {% render 'icon', name: 'plus' %}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a class="quick-add" href="{{ product.url }}" aria-label="{{ 'products.choose_options' | t: title: product.title | escape }}">{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>

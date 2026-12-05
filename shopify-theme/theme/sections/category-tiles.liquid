@@ -1,0 +1,76 @@
+<section class="cats section" {{ section.shopify_attributes }}>
+  <header class="section-head">
+    <div>
+      <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h2 class="section-head__title display-sm" data-split>{% render 'wob', text: section.settings.title %}</h2>
+    </div>
+  </header>
+  <div class="cats__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        assign url = block.settings.link
+        if url == blank
+          if c != blank
+            assign url = c.url
+          else
+            assign q = block.settings.title | url_encode
+            assign url = '/collections/types?q=' | append: q
+          endif
+        endif
+        assign img = block.settings.image | default: c.featured_image
+      -%}
+      <a class="tile" href="{{ url }}" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="tile__media">
+          {%- if img -%}
+            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: '' }}
+          {%- elsif block.settings.asset != blank -%}
+            <img src="{{ block.settings.asset | asset_url }}" alt="" loading="lazy" width="1400" height="1400">
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </div>
+        <span class="tile__num">({{ forloop.index | prepend: '0' | slice: -2, 2 }})</span>
+        <h3 class="tile__title">{% render 'wob', text: block.settings.title %}</h3>
+        <span class="tile__cta">{{ 'general.explore' | t }} {% render 'icon', name: 'arrow' %}</span>
+        {%- if c != blank -%}<span class="tile__count">{{ 'collections.count' | t: count: c.products_count }}</span>{%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category tiles",
+  "class": "section-cats",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Categories" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "What will y{o}u fill?" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Vases", "info": "With no collection or link, the tile links to products of this type." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "link", "label": "Link (overrides collection)" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback theme asset" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Category tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Tea & coffee" } },
+        { "type": "tile", "settings": { "title": "Bowls & plates" } },
+        { "type": "tile", "settings": { "title": "Vases" } },
+        { "type": "tile", "settings": { "title": "Planters" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

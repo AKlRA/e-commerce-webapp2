@@ -1,0 +1,17 @@
+{
+  "name": "mitti-kiln-shopify-theme",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mitti Kiln: an Online Store 2.0 Shopify theme for a ceramics studio, with a procedural Three.js vessel engine.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview/render.mjs",
+    "zip": "node build.mjs --zip"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "liquidjs": "^10.21.0",
+    "three": "^0.181.0"
+  }
+}

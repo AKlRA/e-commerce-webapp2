@@ -1,0 +1,102 @@
+{%- comment -%}
+  Interactive: the visitor shapes spinning clay (drag on it, or use the sliders),
+  dips it in a glaze and fires it. The finished form points to similar pieces.
+{%- endcomment -%}
+<section class="studio section" id="studio" {{ section.shopify_attributes }}>
+  <div class="studio__intro">
+    <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+    <h2 class="display-sm" data-split>{% render 'wob', text: section.settings.title %}</h2>
+    <p class="studio__lead" data-reveal>{{ section.settings.text }}</p>
+  </div>
+
+  <div class="studio__bench kiln" data-kiln="studio"
+    data-msg-start="{{ 'studio.start' | t | escape }}"
+    data-msg-glazed="{{ 'studio.glazed' | t | escape }}"
+    data-msg-firing="{{ 'studio.firing' | t: temp: settings.kiln_temperature | escape }}"
+    data-msg-fired="{{ 'studio.fired' | t: temp: settings.kiln_temperature | escape }}">
+    <div class="studio__canvas">
+      <canvas data-kiln-canvas aria-label="{{ 'studio.canvas_label' | t }}"></canvas>
+      <div class="kiln__fallback">{% render 'lineart', name: 'wheel' %}</div>
+      <p class="studio__status" data-kiln-status role="status">{{ 'studio.start' | t }}</p>
+      <div class="studio__heat" aria-hidden="true"></div>
+    </div>
+
+    <div class="studio__panel">
+      <fieldset class="studio__group">
+        <legend class="eyebrow">{{ 'studio.step_shape' | t }}</legend>
+        <div class="presets">
+          <button type="button" class="pill" data-preset="moon">{{ 'studio.moon' | t }}</button>
+          <button type="button" class="pill" data-preset="bottle">{{ 'studio.bottle' | t }}</button>
+          <button type="button" class="pill" data-preset="bowl">{{ 'studio.bowl' | t }}</button>
+          <button type="button" class="pill" data-preset="mug">{{ 'studio.mug' | t }}</button>
+        </div>
+        <label class="slider"><span>{{ 'studio.belly' | t }}</span><input type="range" min="15" max="125" value="63" data-shape="belly"></label>
+        <label class="slider"><span>{{ 'studio.neck' | t }}</span><input type="range" min="15" max="125" value="65" data-shape="neck"></label>
+        <label class="slider"><span>{{ 'studio.height' | t }}</span><input type="range" min="45" max="150" value="100" data-shape="height"></label>
+      </fieldset>
+
+      <fieldset class="studio__group">
+        <legend class="eyebrow">{{ 'studio.step_glaze' | t }}</legend>
+        <div class="chips">
+          {%- for block in section.blocks -%}
+            <button type="button" class="chip" data-glaze="{{ block.settings.color }}" style="--swatch: {{ block.settings.color }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              <span class="chip__dot"></span><span class="chip__name">{{ block.settings.name }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+
+      <div class="studio__group">
+        <p class="eyebrow">{{ 'studio.step_fire' | t }}</p>
+        <button type="button" class="btn btn--clay btn--block" data-kiln-fire data-label="{{ 'studio.fire' | t }}" data-again="{{ 'studio.again' | t }}">{% render 'icon', name: 'flame' %} {{ 'studio.fire' | t }}</button>
+      </div>
+
+      <div class="studio__result" data-kiln-result>
+        <p class="studio__dims"><span class="eyebrow">{{ 'studio.your_piece' | t }}</span> <span data-kiln-dims></span></p>
+        <a class="link" data-kind="cups" href="{{ section.settings.cups_link | default: '/collections/types?q=Tea%20%26%20coffee' }}">{{ 'studio.find_cups' | t }} {% render 'icon', name: 'arrow' %}</a>
+        <a class="link" data-kind="bowls" href="{{ section.settings.bowls_link | default: '/collections/types?q=Bowls%20%26%20plates' }}" hidden>{{ 'studio.find_bowls' | t }} {% render 'icon', name: 'arrow' %}</a>
+        <a class="link" data-kind="vases" href="{{ section.settings.vases_link | default: '/collections/types?q=Vases' }}" hidden>{{ 'studio.find_vases' | t }} {% render 'icon', name: 'arrow' %}</a>
+        <a class="link" data-kind="planters" href="{{ section.settings.planters_link | default: '/collections/types?q=Planters' }}" hidden>{{ 'studio.find_planters' | t }} {% render 'icon', name: 'arrow' %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wheel studio (3D)",
+  "class": "section-studio",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The wheel is yours" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Thr{o}w your own" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Drag on the spinning clay to push and pull the wall. Dip it in a glaze, fire it, and we will show you the pieces closest to what you made." },
+    { "type": "url", "id": "cups_link", "label": "Cups link" },
+    { "type": "url", "id": "bowls_link", "label": "Bowls link" },
+    { "type": "url", "id": "vases_link", "label": "Vases link" },
+    { "type": "url", "id": "planters_link", "label": "Planters link" }
+  ],
+  "blocks": [
+    {
+      "type": "glaze",
+      "name": "Glaze",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Celadon" },
+        { "type": "color", "id": "color", "label": "Colour", "default": "#bcd3c1" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Wheel studio (3D)",
+      "blocks": [
+        { "type": "glaze", "settings": { "name": "Celadon", "color": "#bcd3c1" } },
+        { "type": "glaze", "settings": { "name": "Butter", "color": "#e7c45c" } },
+        { "type": "glaze", "settings": { "name": "Sky", "color": "#8ea7c9" } },
+        { "type": "glaze", "settings": { "name": "Ink", "color": "#36433f" } },
+        { "type": "glaze", "settings": { "name": "Rust", "color": "#b4592f" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

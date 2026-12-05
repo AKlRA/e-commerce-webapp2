@@ -1,0 +1,8 @@
+{%- comment -%} Header/footer logo: the drawn wordmark, an uploaded logo, or the store name. {%- endcomment -%}
+{%- if settings.use_wordmark -%}
+  {% render 'wordmark', class: class %}
+{%- elsif settings.logo != blank -%}
+  {{ settings.logo | image_url: width: 480 | image_tag: class: 'logo-img', alt: shop.name, loading: 'eager', widths: '120, 240, 480', sizes: '240px' }}
+{%- else -%}
+  <span class="logo-text">{{ shop.name }}</span>
+{%- endif -%}

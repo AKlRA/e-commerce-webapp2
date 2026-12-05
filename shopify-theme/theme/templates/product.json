@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "text": { "type": "text", "settings": { "text": "" } },
+        "buy": { "type": "buy", "settings": { "dynamic_checkout": true, "low_stock": 8 } },
+        "note": { "type": "kiln_note", "settings": {} },
+        "desc": { "type": "collapsible", "settings": { "heading": "The piece", "source": "description", "open": false } },
+        "care": { "type": "collapsible", "settings": { "heading": "Care", "source": "custom", "content": "<p>Food, microwave and dishwasher safe unless the listing says otherwise. Avoid sudden temperature changes: don't take a piece from the fridge straight into a hot oven.</p>" } },
+        "ship": { "type": "collapsible", "settings": { "heading": "Delivery & returns", "source": "custom", "content": "<p>Packed in recycled paper and corrugated card, shipped in 2–4 days. Arrived broken? Send a photo within 48 hours and we will replace it.</p>" } }
+      },
+      "block_order": ["title", "price", "text", "buy", "note", "desc", "care", "ship"],
+      "settings": {}
+    },
+    "recs": { "type": "product-recommendations", "settings": {} },
+    "marquee": { "type": "marquee", "settings": { "style": "clay" } }
+  },
+  "order": ["main", "recs", "marquee"]
+}

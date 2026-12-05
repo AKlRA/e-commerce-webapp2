@@ -1,0 +1,12 @@
+<section class="account section account--narrow">
+  <h1 class="display-sm">{{ 'customer.activate' | t }}</h1>
+  {%- form 'activate_customer_password', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="field"><label class="field__label" for="ResetPw">{{ 'customer.password' | t }}</label><input id="ResetPw" type="password" name="customer[password]" autocomplete="new-password" required></div>
+    <div class="field"><label class="field__label" for="ResetPw2">{{ 'customer.password_confirm' | t }}</label><input id="ResetPw2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+    <button class="btn btn--block" type="submit">{{ 'customer.save' | t }}</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{ "name": "Activate account", "settings": [] }
+{% endschema %}

@@ -1,0 +1,20 @@
+{%- comment -%} Returned to the search modal by /search/suggest?section_id=predictive-search {%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign items = predictive_search.resources.products -%}
+  {%- if items.size > 0 -%}
+    <ul class="suggest" role="list">
+      {%- for product in items limit: 6 -%}
+        <li style="--i: {{ forloop.index0 }}">
+          <a class="suggest__item" href="{{ product.url }}">
+            <span class="suggest__img">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+            <span class="suggest__name">{{ product.title }}</span>
+            {% render 'price', product: product %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <a class="link suggest__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">{{ 'search.view_all' | t: terms: predictive_search.terms }} {% render 'icon', name: 'arrow' %}</a>
+  {%- else -%}
+    <p class="suggest__none">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- endif -%}
+{%- endif -%}

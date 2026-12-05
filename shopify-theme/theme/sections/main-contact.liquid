@@ -1,0 +1,20 @@
+<section class="page section contact">
+  <header class="page__head">
+    <h1 class="display" data-split>{{ page.title }}</h1>
+    {%- if page.content != blank -%}<div class="rte" data-reveal>{{ page.content }}</div>{%- endif -%}
+  </header>
+  {%- form 'contact', class: 'form contact__form' -%}
+    {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="form__row">
+      <div class="field"><label class="field__label" for="ContactName">{{ 'contact.name' | t }}</label><input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+      <div class="field"><label class="field__label" for="ContactEmail">{{ 'contact.email' | t }} *</label><input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+    </div>
+    <div class="field"><label class="field__label" for="ContactPhone">{{ 'contact.phone' | t }}</label><input id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+    <div class="field"><label class="field__label" for="ContactBody">{{ 'contact.message' | t }}</label><textarea id="ContactBody" name="contact[body]" rows="6">{{ form.body }}</textarea></div>
+    <button type="submit" class="btn btn--clay">{{ 'contact.send' | t }} {% render 'icon', name: 'arrow' %}</button>
+  {%- endform -%}
+</section>
+{% schema %}
+{ "name": "Contact form", "settings": [] }
+{% endschema %}

@@ -1,0 +1,25 @@
+<section class="account section account--narrow">
+  <h1 class="display-sm">{{ 'customer.login' | t }}</h1>
+  <div data-login>
+    {%- form 'customer_login', class: 'form' -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label class="field__label" for="LoginEmail">{{ 'customer.email' | t }}</label><input id="LoginEmail" type="email" name="customer[email]" autocomplete="email" required></div>
+      {%- if form.password_needed -%}
+        <div class="field"><label class="field__label" for="LoginPassword">{{ 'customer.password' | t }}</label><input id="LoginPassword" type="password" name="customer[password]" autocomplete="current-password" required></div>
+      {%- endif -%}
+      <button class="btn btn--block" type="submit">{{ 'customer.sign_in' | t }}</button>
+      <p class="account__links"><a class="link" href="#recover" data-toggle-recover>{{ 'customer.forgot' | t }}</a> · <a class="link" href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a></p>
+    {%- endform -%}
+  </div>
+  <div id="recover" class="account__recover">
+    <h2 class="eyebrow">{{ 'customer.reset' | t }}</h2>
+    {%- form 'recover_customer_password', class: 'form' -%}
+      {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{{ 'customer.reset_sent' | t }}</p>{%- endif -%}
+      <div class="field"><label class="field__label" for="RecoverEmail">{{ 'customer.email' | t }}</label><input id="RecoverEmail" type="email" name="email" autocomplete="email" required></div>
+      <button class="btn" type="submit">{{ 'customer.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

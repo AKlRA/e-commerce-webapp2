@@ -1,0 +1,2 @@
+{%- comment -%} Headline helper: letters in {braces} are set in italic. "N{o} m{u}d" {%- endcomment -%}
+{{- text | escape | replace: '{', '<em>' | replace: '}', '</em>' | newline_to_br -}}

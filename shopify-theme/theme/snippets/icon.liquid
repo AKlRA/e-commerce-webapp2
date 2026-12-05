@@ -1,0 +1,21 @@
+{%- comment -%} 1.5px outline icons, 24px grid. {% render 'icon', name: 'bag' %} {%- endcomment -%}
+<svg class="icon icon-{{ name }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'bag' -%}<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>
+    {%- when 'search' -%}<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+    {%- when 'close' -%}<path d="M6 6l12 12M18 6 6 18"/>
+    {%- when 'menu' -%}<path d="M4 8h16M4 16h16"/>
+    {%- when 'arrow' -%}<path d="M4 12h15M13 6l6 6-6 6"/>
+    {%- when 'arrow-left' -%}<path d="M20 12H5M11 6l-6 6 6 6"/>
+    {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}<path d="M5 12h14"/>
+    {%- when 'user' -%}<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>
+    {%- when 'rotate' -%}<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>
+    {%- when 'flame' -%}<path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-3.9-3-6.2-4.4-9.8-2.3 1.6-3 3.8-2.9 5.7-1.3-.7-2-2-2.2-3.3C7.2 9.6 5.5 12 5.5 14.8 5.5 18.4 8.1 21 12 21Z"/>
+    {%- when 'check' -%}<path d="m5 12.5 4.5 4.5L19 7.5"/>
+    {%- when 'instagram' -%}<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/>
+    {%- when 'pinterest' -%}<circle cx="12" cy="12" r="8.5"/><path d="M10.8 9.2c.6-1.6 3.7-1.8 4.3.3.6 2-1 4.4-2.8 4-1-.2-1.2-1.1-1-1.9m.6-1.8L10 20"/>
+    {%- when 'youtube' -%}<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>
+    {%- when 'cube' -%}<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>
+  {%- endcase -%}
+</svg>

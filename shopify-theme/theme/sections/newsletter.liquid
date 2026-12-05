@@ -1,0 +1,31 @@
+<section class="news section" {{ section.shopify_attributes }}>
+  <div class="news__inner">
+    <div class="news__copy">
+      <h2 class="display-sm" data-split>{% render 'wob', text: section.settings.title %}</h2>
+      <p data-reveal>{{ section.settings.text }}</p>
+    </div>
+    {%- form 'customer', class: 'signup news__form', id: 'NewsletterForm' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="NewsEmail" class="field__label">{{ 'newsletter.label' | t }}</label>
+      <div class="signup__row">
+        <input id="NewsEmail" type="email" name="contact[email]" autocomplete="email" required placeholder="you@example.com">
+        <button type="submit" class="btn btn--clay">{{ 'newsletter.button' | t }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}<p class="form-ok" role="status">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+    {%- endform -%}
+    <div class="news__art">{% render 'lineart', name: 'cup' %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-news",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "10% off y{o}ur first piece" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Join the studio letter and we will send the code FIRSTFIRE. New firings go to the list a day early." }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

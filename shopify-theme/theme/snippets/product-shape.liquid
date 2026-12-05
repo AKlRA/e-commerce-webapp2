@@ -1,0 +1,5 @@
+{%- comment -%} The 3D shape for a product, from a "shape:moon" style tag. Prints the shape name or nothing. {%- endcomment -%}
+{%- for tag in product.tags -%}
+  {%- assign t = tag | downcase -%}
+  {%- if t contains 'shape:' -%}{{ t | remove: 'shape:' | strip }}{%- break -%}{%- endif -%}
+{%- endfor -%}

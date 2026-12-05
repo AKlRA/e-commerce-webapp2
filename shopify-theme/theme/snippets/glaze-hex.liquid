@@ -1,0 +1,15 @@
+{%- comment -%} Prints the hex for a glaze name from the Glazes setting, or nothing. {%- endcomment -%}
+{%- liquid
+  assign wanted = value | strip | downcase
+  assign lines = settings.glaze_colors | newline_to_br | split: '<br />'
+  for line in lines
+    assign pair = line | strip | split: ':'
+    if pair.size == 2
+      assign key = pair[0] | strip | downcase
+      if key == wanted
+        echo pair[1] | strip
+        break
+      endif
+    endif
+  endfor
+-%}

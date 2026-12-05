@@ -1,0 +1,13 @@
+<div class="drawer drawer--top" id="SearchModal" data-drawer="search" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel search" role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}" tabindex="-1">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+      <label for="SearchInput" class="visually-hidden">{{ 'search.title' | t }}</label>
+      {% render 'icon', name: 'search' %}
+      <input id="SearchInput" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" data-search-input>
+      <input type="hidden" name="type" value="product">
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="search__results" data-search-results aria-live="polite"></div>
+  </div>
+</div>

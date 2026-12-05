@@ -1,0 +1,34 @@
+<section class="account section">
+  <a class="link" href="{{ routes.account_url }}">{% render 'icon', name: 'arrow-left' %} {{ 'customer.back' | t }}</a>
+  <h1 class="display-sm">{{ 'customer.addresses' | t }}</h1>
+  {%- paginate customer.addresses by 10 -%}
+    <div class="grid grid--3">
+      {%- for address in customer.addresses -%}
+        <div class="addr">
+          {%- if address == customer.default_address -%}<p class="eyebrow">{{ 'customer.default' | t }}</p>{%- endif -%}
+          {{ address | format_address }}
+          <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}"><input type="hidden" name="_method" value="delete"><button class="link" type="submit">{{ 'cart.remove' | t }}</button></form>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endpaginate -%}
+  <details class="acc">
+    <summary class="acc__head">{{ 'customer.add_address' | t }} <span class="acc__icon" aria-hidden="true"></span></summary>
+    {%- form 'customer_address', customer.new_address, class: 'form' -%}
+      <div class="form__row">
+        <div class="field"><label class="field__label" for="AddrFirst">{{ 'customer.first_name' | t }}</label><input id="AddrFirst" name="address[first_name]" autocomplete="given-name"></div>
+        <div class="field"><label class="field__label" for="AddrLast">{{ 'customer.last_name' | t }}</label><input id="AddrLast" name="address[last_name]" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label class="field__label" for="AddrA1">{{ 'customer.address1' | t }}</label><input id="AddrA1" name="address[address1]" autocomplete="address-line1"></div>
+      <div class="form__row">
+        <div class="field"><label class="field__label" for="AddrCity">{{ 'customer.city' | t }}</label><input id="AddrCity" name="address[city]" autocomplete="address-level2"></div>
+        <div class="field"><label class="field__label" for="AddrZip">{{ 'customer.zip' | t }}</label><input id="AddrZip" name="address[zip]" autocomplete="postal-code"></div>
+      </div>
+      <div class="field"><label class="field__label" for="AddrCountry">{{ 'customer.country' | t }}</label><select id="AddrCountry" name="address[country]">{{ all_country_option_tags }}</select></div>
+      <button class="btn" type="submit">{{ 'customer.save' | t }}</button>
+    {%- endform -%}
+  </details>
+</section>
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

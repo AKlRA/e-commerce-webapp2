@@ -1,0 +1,36 @@
+<section class="cartpage section" data-cart-page>
+  <header class="plp__head"><h1 class="plp__title display">{{ 'cart.title' | t }}</h1></header>
+  <div data-cart-page-inner>
+  {%- if cart.item_count > 0 -%}
+    <div class="cartpage__grid">
+      <div>
+        {% render 'shipping-meter' %}
+        {% render 'cart-items' %}
+      </div>
+      <form class="summary" action="{{ routes.cart_url }}" method="post" id="CartForm">
+        <h2 class="eyebrow">{{ 'cart.summary' | t }}</h2>
+        {%- if settings.cart_note -%}
+          <label class="field__label" for="CartNote">{{ 'cart.note' | t }}</label>
+          <textarea id="CartNote" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+        {%- endif -%}
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <p class="summary__row"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+        {%- endfor -%}
+        <p class="summary__row summary__total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></p>
+        <p class="drawer__small">{{ 'cart.taxes_and_shipping' | t }}</p>
+        <button type="submit" name="checkout" class="btn btn--block btn--clay">{{ 'cart.checkout' | t }} {% render 'icon', name: 'arrow' %}</button>
+        {%- if additional_checkout_buttons -%}<div class="summary__dynamic">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+      </form>
+    </div>
+  {%- else -%}
+    <div class="empty">
+      {% render 'lineart', name: 'cup' %}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+    </div>
+  {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}
