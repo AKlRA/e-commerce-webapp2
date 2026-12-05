@@ -9,7 +9,7 @@
       </div>
       <form class="summary" action="{{ routes.cart_url }}" method="post" id="CartForm">
         <h2 class="eyebrow">{{ 'cart.summary' | t }}</h2>
-        {%- if settings.cart_note -%}
+        {%- if settings.cart_note != false -%}
           <label class="field__label" for="CartNote">{{ 'cart.note' | t }}</label>
           <textarea id="CartNote" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
         {%- endif -%}

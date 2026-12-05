@@ -1,7 +1,8 @@
 {%- comment -%} Prints the hex for a glaze name from the Glazes setting, or nothing. {%- endcomment -%}
 {%- liquid
   assign wanted = value | strip | downcase
-  assign lines = settings.glaze_colors | newline_to_br | split: '<br />'
+  assign glaze_src = settings.glaze_colors | default: 'Speckle:#e6dccb<br />Moss:#9aae86<br />Ink:#36433f<br />Rust:#b4592f<br />Butter:#e7c45c<br />Celadon:#bcd3c1<br />Sky:#8ea7c9<br />Raw:#b86b45<br />Charcoal:#4a4642<br />Bronze:#6d4a2f<br />Honey:#c98b4b<br />Blush:#d9b8a8<br />Stone:#8a7a6c'
+  assign lines = glaze_src | newline_to_br | split: '<br />'
   for line in lines
     assign pair = line | strip | split: ':'
     if pair.size == 2

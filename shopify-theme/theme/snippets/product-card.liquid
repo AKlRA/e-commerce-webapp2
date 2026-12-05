@@ -12,7 +12,7 @@
     endif
   endfor
   assign glaze_option = nil
-  assign glaze_names = settings.glaze_option_names | downcase | split: ','
+  assign glaze_names = settings.glaze_option_names | default: 'Glaze,Colour,Color,Finish' | downcase | split: ','
   for option in product.options_with_values
     assign oname = option.name | downcase
     if glaze_names contains oname

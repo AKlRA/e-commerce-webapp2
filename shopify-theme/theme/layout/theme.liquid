@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.enable_reveals %} has-reveals{% endif %}">
+<html lang="{{ request.locale.iso_code }}" class="no-js{% if settings.enable_reveals != false %} has-reveals{% endif %}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -27,7 +27,7 @@
 
     {% render 'css-variables' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    {%- if settings.enable_page_transitions -%}
+    {%- if settings.enable_page_transitions != false -%}
       <style>@view-transition { navigation: auto; }</style>
     {%- endif -%}
 
@@ -42,16 +42,17 @@
           search: {{ routes.predictive_search_url | json }}
         },
         moneyFormat: {{ shop.money_format | json }},
-        cartType: {{ settings.cart_type | json }},
-        kiln: {% if settings.enable_3d %}{{ 'kiln3d.js' | asset_url | json }}{% else %}null{% endif %},
+        cartType: {{ settings.cart_type | default: 'drawer' | json }},
+        kiln: {% if settings.enable_3d != false %}{{ 'kiln3d.js' | asset_url | json }}{% else %}null{% endif %},
         glazes: {
-          {%- assign glaze_lines = settings.glaze_colors | newline_to_br | split: '<br />' -%}
+          {%- assign glaze_src = settings.glaze_colors | default: 'Speckle:#e6dccb<br />Moss:#9aae86<br />Ink:#36433f<br />Rust:#b4592f<br />Butter:#e7c45c<br />Celadon:#bcd3c1<br />Sky:#8ea7c9<br />Raw:#b86b45<br />Charcoal:#4a4642<br />Bronze:#6d4a2f<br />Honey:#c98b4b<br />Blush:#d9b8a8<br />Stone:#8a7a6c' -%}
+          {%- assign glaze_lines = glaze_src | newline_to_br | split: '<br />' -%}
           {%- for line in glaze_lines -%}
             {%- assign pair = line | strip | split: ':' -%}
             {%- if pair.size == 2 -%}{{ pair[0] | strip | downcase | json }}: {{ pair[1] | strip | json }},{%- endif -%}
           {%- endfor -%}
         },
-        glazeOptions: {{ settings.glaze_option_names | downcase | split: ',' | json }},
+        glazeOptions: {{ settings.glaze_option_names | default: 'Glaze,Colour,Color,Finish' | downcase | split: ',' | json }},
         strings: {
           added: {{ 'cart.added' | t | json }},
           soldOut: {{ 'products.sold_out' | t | json }},

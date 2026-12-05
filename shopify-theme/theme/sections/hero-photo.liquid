@@ -29,7 +29,7 @@
     </div>
 
     <div class="hero__mark" data-hero-layer="mark" aria-hidden="true">
-      {%- if settings.use_wordmark -%}{% render 'wordmark', class: 'hero__wordmark' %}{%- else -%}<span class="hero__name">{{ shop.name }}</span>{%- endif -%}
+      {%- if settings.use_wordmark != false -%}{% render 'wordmark', class: 'hero__wordmark' %}{%- else -%}<span class="hero__name">{{ shop.name }}</span>{%- endif -%}
     </div>
 
     <div class="hero__layers hero__layers--cut" data-hero-layer="photo" aria-hidden="true">
@@ -92,7 +92,7 @@
     { "type": "text", "id": "cta", "label": "Button", "default": "Shop the firing" },
     { "type": "url", "id": "cta_link", "label": "Button link" },
     { "type": "text", "id": "cta2", "label": "Second link", "default": "Throw your own" },
-    { "type": "url", "id": "cta2_link", "label": "Second link URL", "default": "#studio" },
+    { "type": "text", "id": "cta2_link", "label": "Second link URL", "default": "#studio", "info": "A page address such as /pages/studio, or #studio for the wheel further down." },
     { "type": "text", "id": "caption", "label": "Photo caption", "default": "Combed bottle, unglazed terracotta" },
     { "type": "url", "id": "caption_link", "label": "Caption link" }
   ],

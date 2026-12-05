@@ -1,15 +1,15 @@
 {%- comment -%} Theme colours from settings, as CSS custom properties. {%- endcomment -%}
 <style>
   :root {
-    --bg: {{ settings.color_bg }};
-    --surface: {{ settings.color_surface }};
-    --ink: {{ settings.color_ink }};
-    --ink-rgb: {{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }};
-    --muted: {{ settings.color_muted }};
-    --clay: {{ settings.color_clay }};
-    --on-clay: {{ settings.color_on_clay }};
-    --kiln: {{ settings.color_kiln }};
-    --ember: {{ settings.color_ember }};
-    --logo-width: {{ settings.logo_width }}px;
+    --bg: {{ settings.color_bg | default: '#f4ece0' }};
+    --surface: {{ settings.color_surface | default: '#e9dece' }};
+    --ink: {{ settings.color_ink | default: '#1c1915' }};
+    --ink-rgb: {% if settings.color_ink != blank %}{{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }}{% else %}28, 25, 21{% endif %};
+    --muted: {{ settings.color_muted | default: '#5d554c' }};
+    --clay: {{ settings.color_clay | default: '#a8451f' }};
+    --on-clay: {{ settings.color_on_clay | default: '#fbf3e8' }};
+    --kiln: {{ settings.color_kiln | default: '#15110e' }};
+    --ember: {{ settings.color_ember | default: '#ff6b2c' }};
+    --logo-width: {{ settings.logo_width | default: 96 }}px;
   }
 </style>

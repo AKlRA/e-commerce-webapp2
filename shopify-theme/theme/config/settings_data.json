@@ -1,6 +1,50 @@
 {
-  "current": "Default",
+  "current": {
+    "use_wordmark": true,
+    "logo_width": 96,
+    "studio_town": "Khurja, Uttar Pradesh",
+    "kiln_temperature": "1,280",
+    "color_bg": "#f4ece0",
+    "color_surface": "#e9dece",
+    "color_ink": "#1c1915",
+    "color_muted": "#5d554c",
+    "color_clay": "#a8451f",
+    "color_on_clay": "#fbf3e8",
+    "color_kiln": "#15110e",
+    "color_ember": "#ff6b2c",
+    "glaze_colors": "Speckle:#e6dccb\nMoss:#9aae86\nInk:#36433f\nRust:#b4592f\nButter:#e7c45c\nCeladon:#bcd3c1\nSky:#8ea7c9\nRaw:#b86b45\nCharcoal:#4a4642\nBronze:#6d4a2f\nHoney:#c98b4b\nBlush:#d9b8a8\nStone:#8a7a6c",
+    "glaze_option_names": "Glaze,Colour,Color,Finish",
+    "enable_3d": true,
+    "enable_reveals": true,
+    "enable_page_transitions": true,
+    "cart_type": "drawer",
+    "free_shipping_threshold": 3000,
+    "cart_note": true,
+    "social_instagram": "https://instagram.com"
+  },
   "presets": {
-    "Default": {}
+    "Default": {
+      "use_wordmark": true,
+      "logo_width": 96,
+      "studio_town": "Khurja, Uttar Pradesh",
+      "kiln_temperature": "1,280",
+      "color_bg": "#f4ece0",
+      "color_surface": "#e9dece",
+      "color_ink": "#1c1915",
+      "color_muted": "#5d554c",
+      "color_clay": "#a8451f",
+      "color_on_clay": "#fbf3e8",
+      "color_kiln": "#15110e",
+      "color_ember": "#ff6b2c",
+      "glaze_colors": "Speckle:#e6dccb\nMoss:#9aae86\nInk:#36433f\nRust:#b4592f\nButter:#e7c45c\nCeladon:#bcd3c1\nSky:#8ea7c9\nRaw:#b86b45\nCharcoal:#4a4642\nBronze:#6d4a2f\nHoney:#c98b4b\nBlush:#d9b8a8\nStone:#8a7a6c",
+      "glaze_option_names": "Glaze,Colour,Color,Finish",
+      "enable_3d": true,
+      "enable_reveals": true,
+      "enable_page_transitions": true,
+      "cart_type": "drawer",
+      "free_shipping_threshold": 3000,
+      "cart_note": true,
+      "social_instagram": "https://instagram.com"
+    }
   }
 }

@@ -1,3 +1,4 @@
+{%- assign kiln_temp = settings.kiln_temperature | default: '1,280' -%}
 {%- comment -%}
   Interactive: the visitor shapes spinning clay (drag on it, or use the sliders),
   dips it in a glaze and fires it. The finished form points to similar pieces.
@@ -12,8 +13,8 @@
   <div class="studio__bench kiln" data-kiln="studio"
     data-msg-start="{{ 'studio.start' | t | escape }}"
     data-msg-glazed="{{ 'studio.glazed' | t | escape }}"
-    data-msg-firing="{{ 'studio.firing' | t: temp: settings.kiln_temperature | escape }}"
-    data-msg-fired="{{ 'studio.fired' | t: temp: settings.kiln_temperature | escape }}">
+    data-msg-firing="{{ 'studio.firing' | t: temp: kiln_temp | escape }}"
+    data-msg-fired="{{ 'studio.fired' | t: temp: kiln_temp | escape }}">
     <div class="studio__canvas">
       <canvas data-kiln-canvas aria-label="{{ 'studio.canvas_label' | t }}"></canvas>
       <div class="kiln__fallback"><img src="{{ 'process-clay.webp' | asset_url }}" alt="" loading="lazy" width="1400" height="933"></div>

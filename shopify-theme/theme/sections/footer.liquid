@@ -38,7 +38,7 @@
   </div>
 
   <a href="{{ routes.root_url }}" class="footer__mark" aria-label="{{ shop.name | escape }}" data-reveal>
-    {%- if settings.use_wordmark -%}{% render 'wordmark' %}{%- else -%}<span class="footer__name">{{ shop.name }}</span>{%- endif -%}
+    {%- if settings.use_wordmark != false -%}{% render 'wordmark' %}{%- else -%}<span class="footer__name">{{ shop.name }}</span>{%- endif -%}
   </a>
 
   <div class="footer__base">

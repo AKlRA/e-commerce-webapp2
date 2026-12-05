@@ -13,7 +13,7 @@
           {% render 'cart-items' %}
         </div>
         <footer class="drawer__foot">
-          {%- if settings.cart_note -%}
+          {%- if settings.cart_note != false -%}
             <details class="note">
               <summary>{{ 'cart.note' | t }}</summary>
               <label class="visually-hidden" for="DrawerNote">{{ 'cart.note' | t }}</label>

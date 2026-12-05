@@ -14,7 +14,7 @@
     </header>
 
     <div class="process__readout" aria-hidden="true">
-      <span class="process__temp" data-temp data-peak="{{ settings.kiln_temperature | remove: ',' }}">24</span><span class="process__unit">°C</span>
+      <span class="process__temp" data-temp data-peak="{{ settings.kiln_temperature | default: '1280' | remove: ',' }}">24</span><span class="process__unit">°C</span>
       <span class="process__clock" data-clock>00:00</span>
     </div>
 

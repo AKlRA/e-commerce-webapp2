@@ -30,7 +30,8 @@ class LColor {
   valueOf() { return this.hex }
 }
 const settings = {}
-for (const group of schema) for (const s of group.settings || []) {
+// PREVIEW_EMPTY_SETTINGS=1 renders as if the store had no theme settings at all (tests the fallbacks)
+if (!process.env.PREVIEW_EMPTY_SETTINGS) for (const group of schema) for (const s of group.settings || []) {
   if (!('id' in s)) continue
   settings[s.id] = s.type === 'color' ? new LColor(s.default) : s.default ?? (s.type === 'checkbox' ? false : '')
 }
