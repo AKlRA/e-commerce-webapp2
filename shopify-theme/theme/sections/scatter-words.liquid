@@ -1,7 +1,8 @@
 {%- comment -%} Words scattered across a 12-column grid; they drift into place as you scroll. {%- endcomment -%}
 <section class="scatter" data-scene {{ section.shopify_attributes }}>
   <div class="scatter__sticky">
-    <h2 class="scatter__words display" aria-label="{{ section.settings.words | remove: '{' | remove: '}' | escape }}">
+    {%- assign words_label = section.settings.words | remove: '{' | remove: '}' | escape -%}
+    <h2 class="scatter__words display" aria-label="{{ words_label }}">
       {%- assign words = section.settings.words | split: ' ' -%}
       {%- for w in words -%}
         <span class="scatter__w" aria-hidden="true" style="--i: {{ forloop.index0 }}; --n: {{ words.size }}">{% render 'wob', text: w %}</span>

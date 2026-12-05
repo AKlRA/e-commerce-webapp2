@@ -1,2 +1,5 @@
 {%- comment -%} Headline helper: letters in {braces} are set in italic. "N{o} m{u}d" {%- endcomment -%}
-{{- text | escape | replace: '{', '<em>' | replace: '}', '</em>' | newline_to_br -}}
+{%- liquid
+  assign wob_out = text | escape | replace: '{', '<em>' | replace: '}', '</em>' | newline_to_br
+  echo wob_out
+-%}

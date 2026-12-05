@@ -22,7 +22,8 @@
     </div>
   </header>
 
-  <div class="{% if section.settings.layout == 'rail' %}rail{% else %}grid grid--4{% endif %}" {% if section.settings.layout == 'rail' %}data-rail tabindex="0" aria-label="{{ section.settings.title | remove: '{' | remove: '}' | escape }}"{% endif %}>
+  {%- assign rail_label = section.settings.title | remove: '{' | remove: '}' | escape -%}
+  <div class="{% if section.settings.layout == 'rail' %}rail{% else %}grid grid--4{% endif %}" {% if section.settings.layout == 'rail' %}data-rail tabindex="0" aria-label="{{ rail_label }}"{% endif %}>
     {%- for product in products limit: section.settings.limit -%}
       {% render 'product-card', product: product, index: forloop.index0 %}
     {%- else -%}
